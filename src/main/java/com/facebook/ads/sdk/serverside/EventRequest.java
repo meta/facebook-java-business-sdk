@@ -126,6 +126,7 @@ public class EventRequest {
               .disableHtmlEscaping()
               .registerTypeAdapter(CustomData.class, new CustomDataAdapter())
               .registerTypeAdapter(AppData.class, new AppDataAdapter())
+              .registerTypeAdapterFactory(new UserData.PostalCodeAdapterFactory())
               .create();
     }
 
