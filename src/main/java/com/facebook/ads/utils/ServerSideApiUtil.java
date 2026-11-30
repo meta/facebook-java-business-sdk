@@ -165,6 +165,52 @@
      return email;
    }
 
+   /**
+    * Normalizes a postal code using its country when available.
+    * Falls back to the existing behavior for unknown countries.
+    */
+   public static String normalizePostalCode(String postalCode, String countryCode) {
+     if (postalCode == null) {
+       return null;
+     }
+
+     String country = countryCode == null
+         || ServerSideApiUtil.isAlreadyHashed(countryCode)
+         ? null
+         : countryCode.trim()
+             .toLowerCase(Locale.ROOT)
+             .replaceAll("[^a-z]", "");
+
+     if (!ISO_COUNTRY_LIST.contains(country)) {
+       return normalize(postalCode, ServerSideApiConstants.ZIP_CODE);
+     }
+
+     postalCode = postalCode.trim().toLowerCase(Locale.ROOT);
+     if (postalCode.isEmpty()) {
+       return null;
+     }
+
+     postalCode = postalCode.replaceAll("\\s+", "");
+     String normalized = postalCode.replace("-", "");
+
+     if (normalized.isEmpty()) {
+       throw new IllegalArgumentException(
+           "Invalid postalcode for the passed postalCode: '" + postalCode + "'.");
+     }
+
+     if (normalized.length() < 2) {
+       throw new IllegalArgumentException(
+           "Invalid postalcode format for the passed postalCode:" + normalized
+               + ". Please check the passed postalcode.");
+     }
+
+     if ("us".equals(country) && normalized.length() > 5) {
+       normalized = normalized.substring(0, 5);
+     }
+
+     return normalized;
+   }
+
    private static String normalizePostalCode(String postalCode) {
 
      // Remove space characters in the Zip Code

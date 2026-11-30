@@ -196,4 +196,143 @@ public class UserDataTest {
     assertNotEquals(userData1, userData2);
     assertNotEquals(userData1.hashCode(), userData2.hashCode());
   }
+
+  @Test
+  public void NormalizeLuxembourgPostalCodeTest() {
+    assertNormalizedPostalCode("lu", "L-9133", "l9133");
+  }
+
+  @Test
+  public void NormalizeJapanesePostalCodeTest() {
+    assertNormalizedPostalCode("jp", "100-0001", "1000001");
+  }
+
+  @Test
+  public void NormalizeUSPostalCodeTest() {
+    assertNormalizedPostalCode("us", "98121-9431", "98121");
+  }
+
+  private void assertNormalizedPostalCode(
+      String country, String postalCode, String expected) {
+    UserData userData = new UserData()
+        .countryCode(country)
+        .zipcode(postalCode);
+
+    String json = EventRequest.getGson().toJson(userData);
+
+    String actual = com.google.gson.JsonParser.parseString(json)
+        .getAsJsonObject()
+        .getAsJsonArray("zp")
+        .get(0)
+        .getAsString();
+
+    assertEquals(
+        com.facebook.ads.utils.ServerSideApiUtil.hash(expected),
+        actual);
+  }
+
+  @Test
+  public void NormalizeUSPostalCodeWithoutDashTest() {
+    assertNormalizedPostalCode("us", "021081234", "02108");
+  }
+
+  @Test
+  public void NormalizePostalCodeWithoutCountryTest() {
+    assertNormalizedPostalCode(null, "98121-9431", "98121");
+  }
+
+  @Test
+  public void PreserveAlreadyHashedPostalCodeTest() {
+    String hashed = com.facebook.ads.utils.ServerSideApiUtil
+        .hash("1000001");
+    assertNormalizedPostalCode("jp", hashed, "1000001");
+  }
+
+  @Test
+  public void PostalCodeSerializationDoesNotMutateUserDataTest() {
+    UserData userData = new UserData()
+        .zipcode("100-0001")
+        .countryCode("JP");
+
+    EventRequest.getGson().toJson(userData);
+
+    assertEquals("100-0001", userData.getZipcode());
+    assertEquals("JP", userData.getCountryCode());
+  }
+
+  @Test
+  public void NormalizeMultiplePostalCodesTest() {
+    UserData userData = new UserData()
+        .countryCode("jp")
+        .zipcodes(Arrays.asList("100-0001", "150-0001"));
+
+    com.google.gson.JsonArray actual =
+        com.google.gson.JsonParser.parseString(
+            EventRequest.getGson().toJson(userData))
+            .getAsJsonObject()
+            .getAsJsonArray("zp");
+
+    assertEquals(2, actual.size());
+
+    assertEquals(true, actual.contains(
+        new com.google.gson.JsonPrimitive(
+            com.facebook.ads.utils.ServerSideApiUtil.hash("1000001"))));
+
+    assertEquals(true, actual.contains(
+        new com.google.gson.JsonPrimitive(
+            com.facebook.ads.utils.ServerSideApiUtil.hash("1500001"))));
+  }
+
+  @Test
+  public void MultipleCountriesPreserveLegacyNormalizationTest() {
+    UserData userData = new UserData()
+        .countryCodes(Arrays.asList("us", "jp"))
+        .zipcode("100-0001");
+
+    String actual = com.google.gson.JsonParser.parseString(
+        EventRequest.getGson().toJson(userData))
+        .getAsJsonObject()
+        .getAsJsonArray("zp")
+        .get(0)
+        .getAsString();
+
+    assertEquals(
+        com.facebook.ads.utils.ServerSideApiUtil.hash("100"),
+        actual);
+  }
+
+  private static class ExtendedUserData extends UserData {
+    private String customField = "preserved";
+  }
+
+  @Test
+  public void PreserveExtendedUserDataFieldsTest() {
+    UserData userData = new ExtendedUserData()
+        .zipcode("100-0001")
+        .countryCode("jp");
+
+    Event event = new Event().userData(userData);
+
+    com.google.gson.JsonObject actual =
+        com.google.gson.JsonParser.parseString(
+            EventRequest.getGson().toJson(event))
+            .getAsJsonObject()
+            .getAsJsonObject("user_data");
+
+    assertEquals(
+        new com.google.gson.JsonPrimitive("preserved"),
+        actual.get("customField"));
+  }
+
+  @Test
+  public void NormalizePostalCodeWithFormattedCountryTest() {
+    assertNormalizedPostalCode("J.P.", "100-0001", "1000001");
+  }
+
+  @Test
+  public void PostalCodeWithHashedCountryTest() {
+    String country = com.facebook.ads.utils.ServerSideApiUtil.hash("jp");
+    assertNormalizedPostalCode(country, "100-0001", "100");
+  }
+
 }
