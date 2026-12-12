@@ -356,6 +356,95 @@ public class AdVideo extends APINode {
     return new APIRequestGetCaptions(this.getPrefixedId().toString(), context);
   }
 
+  public APIRequestCreateCaption createCaption() {
+    return new APIRequestCreateCaption(this.getPrefixedId().toString(), context);
+  }
+
+  /** Correctly cased alias; the existing CapTIOn request remains supported. */
+  public static class APIRequestCreateCaption extends APIRequestCreateCapTIOn {
+    public APIRequestCreateCaption(String nodeId, APIContext context) {
+      super(nodeId, context);
+    }
+
+    @Override
+    public APIRequestCreateCaption setParam(String param, Object value) {
+      super.setParam(param, value);
+      return this;
+    }
+
+    @Override
+    public APIRequestCreateCaption setParams(Map<String, Object> params) {
+      super.setParams(params);
+      return this;
+    }
+
+    @Override
+    public APIRequestCreateCaption setCaptionsFile(File captionsFile) {
+      super.setCaptionsFile(captionsFile);
+      return this;
+    }
+
+    @Override
+    public APIRequestCreateCaption setCaptionsFile(String captionsFile) {
+      super.setCaptionsFile(captionsFile);
+      return this;
+    }
+
+    @Override
+    public APIRequestCreateCaption setDefaultLocale(String defaultLocale) {
+      super.setDefaultLocale(defaultLocale);
+      return this;
+    }
+
+    @Override
+    public APIRequestCreateCaption setLocalesToDelete(List<String> localesToDelete) {
+      super.setLocalesToDelete(localesToDelete);
+      return this;
+    }
+
+    @Override
+    public APIRequestCreateCaption setLocalesToDelete(String localesToDelete) {
+      super.setLocalesToDelete(localesToDelete);
+      return this;
+    }
+
+    @Override
+    public APIRequestCreateCaption requestAllFields() {
+      super.requestAllFields();
+      return this;
+    }
+
+    @Override
+    public APIRequestCreateCaption requestAllFields(boolean value) {
+      super.requestAllFields(value);
+      return this;
+    }
+
+    @Override
+    public APIRequestCreateCaption requestFields(List<String> fields) {
+      super.requestFields(fields);
+      return this;
+    }
+
+    @Override
+    public APIRequestCreateCaption requestFields(List<String> fields, boolean value) {
+      super.requestFields(fields, value);
+      return this;
+    }
+
+    @Override
+    public APIRequestCreateCaption requestField(String field) {
+      super.requestField(field);
+      return this;
+    }
+
+    @Override
+    public APIRequestCreateCaption requestField(String field, boolean value) {
+      super.requestField(field, value);
+      return this;
+    }
+  }
+
   public APIRequestCreateCapTIOn createCapTIOn() {
     return new APIRequestCreateCapTIOn(this.getPrefixedId().toString(), context);
   }
