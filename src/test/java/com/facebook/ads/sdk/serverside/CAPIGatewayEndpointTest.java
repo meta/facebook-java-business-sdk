@@ -56,4 +56,46 @@ public class CAPIGatewayEndpointTest {
         assertEquals(response.message, "No events to send");
         assertEquals(response.responseCode, null);
     }
+
+    @Test
+    public void NormalizeGatewayPostalCodeTest() throws Exception {
+        CAPIGatewayEndpoint endpoint =
+                new CAPIGatewayEndpoint("https://example.com", "ACCESS_KEY");
+
+        UserData userData = new UserData()
+                .countryCode("jp")
+                .zipcode("100-0001");
+
+        Event event = new Event().userData(userData);
+
+        java.lang.reflect.Method method =
+                CAPIGatewayEndpoint.class.getDeclaredMethod(
+                        "createRequest", List.class, String.class);
+
+        method.setAccessible(true);
+
+        okhttp3.Request request = (okhttp3.Request) method.invoke(
+                endpoint,
+                java.util.Collections.singletonList(event),
+                "pixelId");
+
+        okio.Buffer buffer = new okio.Buffer();
+        request.body().writeTo(buffer);
+
+        String actual = com.google.gson.JsonParser
+                .parseString(buffer.readUtf8())
+                .getAsJsonObject()
+                .getAsJsonArray("data")
+                .get(0)
+                .getAsJsonObject()
+                .getAsJsonObject("user_data")
+                .getAsJsonArray("zp")
+                .get(0)
+                .getAsString();
+
+        assertEquals(
+                com.facebook.ads.utils.ServerSideApiUtil.hash("1000001"),
+                actual);
+    }
+
 }

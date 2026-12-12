@@ -7,12 +7,11 @@
 
 package com.facebook.ads.sdk.serverside;
 
-
 import com.facebook.ads.sdk.APIContext;
 import com.facebook.ads.sdk.APIException;
 import com.google.common.util.concurrent.ListenableFuture;
 import com.google.common.util.concurrent.SettableFuture;
-import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import okhttp3.MediaType;
 import okhttp3.OkHttpClient;
 import okhttp3.RequestBody;
@@ -104,7 +103,12 @@ public class CAPIGatewayEndpoint implements CustomEndpointRequest {
         final Map<String, Object> bodyParams = new HashMap();
         bodyParams.put("accessKey", accessKey);
         bodyParams.put("data", events);
-        final RequestBody requestBody = RequestBody.create(JSON, new Gson().toJson(bodyParams));
+        final RequestBody requestBody = RequestBody.create(
+                JSON,
+                new GsonBuilder()
+                        .registerTypeAdapterFactory(new UserData.PostalCodeAdapterFactory())
+                        .create()
+                        .toJson(bodyParams));
         return new Request.Builder()
                 .url(endpointURL + "/capi/" + pixelId + "/events")
                 .post(requestBody)

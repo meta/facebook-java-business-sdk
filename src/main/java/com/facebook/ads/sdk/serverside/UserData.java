@@ -18,12 +18,20 @@
 package com.facebook.ads.sdk.serverside;
 
 import com.facebook.ads.utils.ServerSideApiConstants;
+import com.facebook.ads.utils.ServerSideApiUtil;
 import com.facebook.ads.sdk.serverside.utils.Sha256GenderEnumListAdaptor;
 import com.facebook.ads.sdk.serverside.utils.Sha256StringAdaptor;
 import com.facebook.ads.sdk.serverside.utils.Sha256StringListAdaptor;
+import com.google.gson.Gson;
+import com.google.gson.TypeAdapter;
+import com.google.gson.TypeAdapterFactory;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
+import com.google.gson.reflect.TypeToken;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -35,7 +43,7 @@ import java.util.stream.Collectors;
 /**
  * UserData is a set of identifiers Facebook can use for targeted attribution.
  */
-public class UserData {
+public class UserData implements Cloneable {
 
   @SerializedName(ServerSideApiConstants.EMAIL)
   @JsonAdapter(Sha256StringListAdaptor.class)
@@ -1603,5 +1611,70 @@ public class UserData {
       }
     }
     return new ArrayList(set);
+  }
+
+  private UserData copyWithNormalizedPostalCodes() {
+    if (zipcodes == null || countryCodes == null
+        || countryCodes.size() != 1
+        || countryCodes.get(0) == null) {
+      return this;
+    }
+
+    try {
+      UserData copy = (UserData) super.clone();
+      copy.zipcodes = new ArrayList<>(zipcodes.size());
+
+      for (String zipcode : zipcodes) {
+        if (zipcode == null || ServerSideApiUtil.isAlreadyHashed(zipcode)) {
+          copy.zipcodes.add(zipcode);
+        } else {
+          String normalized = ServerSideApiUtil.normalizePostalCode(
+              zipcode, countryCodes.get(0));
+
+          copy.zipcodes.add(normalized == null
+              ? null
+              : ServerSideApiUtil.hash(normalized));
+        }
+      }
+
+      return copy;
+    } catch (CloneNotSupportedException e) {
+      throw new AssertionError(e);
+    }
+  }
+
+      static final class PostalCodeAdapterFactory implements TypeAdapterFactory {
+
+    @Override
+    public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
+      if (!UserData.class.isAssignableFrom(type.getRawType())) {
+        return null;
+      }
+
+      final TypeAdapter<T> delegate =
+          gson.getDelegateAdapter(this, type);
+
+      return new TypeAdapter<T>() {
+
+        @Override
+        @SuppressWarnings("unchecked")
+        public void write(JsonWriter out, T value) throws IOException {
+          if (value == null) {
+            delegate.write(out, null);
+            return;
+          }
+
+          UserData copy =
+              ((UserData) value).copyWithNormalizedPostalCodes();
+
+          delegate.write(out, (T) copy);
+        }
+
+        @Override
+        public T read(JsonReader in) throws IOException {
+          return delegate.read(in);
+        }
+      };
+    }
   }
 }
