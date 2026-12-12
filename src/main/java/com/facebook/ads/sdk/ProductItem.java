@@ -379,7 +379,7 @@ public class ProductItem extends APINode {
             }
           }
           return productItems;
-        } else if (obj.has("images")) {
+        } else if (obj.has("images") && obj.get("images").isJsonObject()) {
           // Fourth, check if it's a map of image objects
           obj = obj.get("images").getAsJsonObject();
           for (Map.Entry<String, JsonElement> entry : obj.entrySet()) {
