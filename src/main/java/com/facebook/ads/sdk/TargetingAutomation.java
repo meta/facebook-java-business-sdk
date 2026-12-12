@@ -46,6 +46,7 @@ public class TargetingAutomation extends APINode {
   @SerializedName("creative_audience_pairing")
   private Long mCreativeAudiencePairing = null;
   @SerializedName("individual_setting")
+  @com.google.gson.annotations.JsonAdapter(com.facebook.ads.sdk.customtype.PreciseObjectAdapter.class)
   private Object mIndividualSetting = null;
   @SerializedName("shared_audiences")
   private Long mSharedAudiences = null;
