@@ -17,6 +17,7 @@
  */
 package com.facebook.ads.sdk.serverside;
 
+import com.facebook.ads.sdk.APIContext;
 import com.facebook.capi.sdk.ParamBuilder;
 import org.junit.Test;
 import org.mockito.MockedConstruction;
@@ -134,10 +135,12 @@ public class EventRequestContextTest {
                      when(pb.getFbc()).thenReturn("fb.1.1700000000000.AbCdEf12345");
                      when(pb.getFbp()).thenReturn("fb.1.1700000000000.987654321");
                  })) {
+            Map<String, Object> context = new HashMap<>();
+            context.put("HTTP_COOKIE", "_fbp=fb.1.1700000000000.987654321");
             Event event = new Event()
                 .eventName("PageView")
                 .eventTime(1700000010L)
-                .setRequestContext(new Object());
+                .setRequestContext(context);
 
             event.applyParamBuilderDefaults();
             assertEquals("fb.1.1700000000000.AbCdEf12345", event.getUserData().getFbc());
@@ -463,6 +466,87 @@ public class EventRequestContextTest {
         c.put("REQUEST_URI", "/cart");
         c.put("HTTPS", "on");
         return c;
+    }
+
+    @Test
+    public void testRealBuilderPopulatesFbpFromCookieWithAppendix() {
+        Map<String, Object> context = realCtx();
+        context.put("HTTP_COOKIE", "_fbp=fb.1.1700000000000.987654321.Aw");
+        Event event = new Event().eventName("PageView").eventTime(1700000011L)
+            .setRequestContext(context);
+        event.applyParamBuilderDefaults();
+        assertEquals("fb.1.1700000000000.987654321.Aw", event.getUserData().getFbp());
+    }
+
+    @Test
+    public void testRealBuilderPopulatesFbpFromCookieWithTrailingDot() {
+        Map<String, Object> context = realCtx();
+        context.put("HTTP_COOKIE", "_fbp=fb.1.1700000000000.987654321.");
+        Event event = new Event().eventName("PageView").eventTime(1700000011L)
+            .setRequestContext(context);
+        event.applyParamBuilderDefaults();
+        assertTrue(event.getUserData().getFbp().startsWith("fb.1.1700000000000.987654321."));
+    }
+
+    @Test
+    public void testPayloadWithoutFbpCookieOmitsCreatedFbpAndCookieHeader() throws Exception {
+        String cookieHeader = "_fbc=fb.1.1700000000000.AbCdEf12345";
+        Map<String, Object> context = realCtx();
+        context.put("HTTP_COOKIE", cookieHeader);
+        Event event = new Event().eventName("PageView").eventTime(1700000011L)
+            .setRequestContext(context);
+        EventRequest request = new EventRequest("PIXEL_ID", new APIContext("ACCESS_TOKEN"));
+        request.addDataItem(event);
+
+        String json = request.getSerializedPayload();
+
+        java.lang.reflect.Field field = Event.class.getDeclaredField("paramBuilder");
+        field.setAccessible(true);
+        String createdFbp = ((ParamBuilder) field.get(event)).getFbp();
+        assertNotNull(createdFbp);
+        assertFalse(json, json.contains(createdFbp));
+        assertFalse(json, json.contains(cookieHeader));
+        assertFalse(json, json.contains("requestFbpCookie"));
+    }
+
+    @Test
+    public void testRealBuilderKeepsFbpCookieWithV2Appendix() {
+        // A cookie ParamBuilder created and the site stored on an earlier
+        // request. Its 8-character appendix marks it newly created, but the
+        // browser has it, so it is sent unchanged.
+        Map<String, Object> context = realCtx();
+        context.put("HTTP_COOKIE", "_fbp=fb.1.1700000000000.987654321.AQECAQMA");
+        Event event = new Event().eventName("PageView").eventTime(1700000014L)
+            .setRequestContext(context);
+        event.applyParamBuilderDefaults();
+        assertEquals("fb.1.1700000000000.987654321.AQECAQMA", event.getUserData().getFbp());
+    }
+
+    // ParamBuilder creates an _fbp when the request has no valid one and
+    // returns it for the caller to store. The SDK never sets cookies, so that
+    // value would reach Meta without reaching the browser.
+
+    @Test
+    public void testRealBuilderSkipsFbpCreatedForRequestWithoutCookie() {
+        Map<String, Object> context = realCtx();
+        context.put("HTTP_COOKIE", "_fbc=fb.1.1700000000000.AbCdEf12345");
+        Event event = new Event().eventName("PageView").eventTime(1700000012L)
+            .setRequestContext(context);
+        event.applyParamBuilderDefaults();
+        assertNull(event.getUserData().getFbp());
+        assertTrue(event.getUserData().getFbc().startsWith("fb.1.1700000000000.AbCdEf12345"));
+    }
+
+    @Test
+    public void testRealBuilderSkipsFbpCreatedToReplaceInvalidCookie() {
+        for (String cookie : new String[] {"fb.1", "fb.1.1700000000000", "not-an-fbp"}) {
+            Map<String, Object> context = realCtx();
+            context.put("HTTP_COOKIE", "_fbp=" + cookie);
+            Event event = new Event().eventName("PageView").eventTime(1700000013L)
+                .setRequestContext(context);
+            event.applyParamBuilderDefaults();
+            assertNull(cookie, event.getUserData().getFbp());
+        }
     }
 
     @Test

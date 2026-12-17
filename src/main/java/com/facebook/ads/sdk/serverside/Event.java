@@ -18,7 +18,10 @@
 package com.facebook.ads.sdk.serverside;
 
 import com.facebook.capi.sdk.ParamBuilder;
+import com.facebook.capi.sdk.model.PlainDataObject;
+import com.facebook.capi.sdk.utils.RequestContextAdaptor;
 import com.google.gson.annotations.SerializedName;
+import java.util.Map;
 import java.util.Objects;
 
 /**
@@ -83,6 +86,7 @@ public class Event {
   private transient Object requestContext = null;
   private transient Preference preference = null;
   private transient ParamBuilder paramBuilder = null;
+  private transient String requestFbpCookie = null;
 
   /**
    * Default Constructor.
@@ -661,7 +665,13 @@ public class Event {
     this.requestContext = context;
     this.preference = preference != null ? preference : new Preference();
     this.paramBuilder = new ParamBuilder();
-    this.paramBuilder.processRequestFromContext(context);
+    PlainDataObject request =
+        context instanceof PlainDataObject
+            ? (PlainDataObject) context
+            : RequestContextAdaptor.extract(context);
+    Map<String, String> cookies = request != null ? request.getCookies() : null;
+    this.requestFbpCookie = cookies != null ? cookies.get("_fbp") : null;
+    this.paramBuilder.processRequestFromContext(request);
     return this;
   }
 
@@ -669,7 +679,9 @@ public class Event {
    * Fills empty UserData and Event fields from the ParamBuilder-extracted values, gated by
    * Preference. No-op when {@link #setRequestContext} was never called. Idempotent: only fills
    * fields that are currently empty, so the caller's explicit values always take precedence
-   * regardless of call order.
+   * regardless of call order. fbp is filled only from the request's own _fbp cookie: for a
+   * request without one, ParamBuilder creates a value for the caller to store as a cookie, and
+   * this SDK never sets cookies.
    *
    * <p>Invoked by {@link EventRequest} just before serializing the wire payload.
    */
@@ -690,7 +702,8 @@ public class Event {
     String builderFbp = this.paramBuilder.getFbp();
     if (Boolean.TRUE.equals(this.preference.isFbpAllowed())
         && (ud.getFbp() == null || ud.getFbp().isEmpty())
-        && builderFbp != null && !builderFbp.isEmpty()) {
+        && builderFbp != null && !builderFbp.isEmpty()
+        && isRequestFbpCookie(builderFbp)) {
       ud.setFbp(builderFbp);
     }
 
@@ -709,6 +722,23 @@ public class Event {
         && builderReferrerUrl != null && !builderReferrerUrl.isEmpty()) {
       this.referrerUrl = builderReferrerUrl;
     }
+  }
+
+  /**
+   * Whether {@code fbp} is the request's _fbp cookie, as sent or with the appendix ParamBuilder
+   * adds to it.
+   */
+  private boolean isRequestFbpCookie(String fbp) {
+    String cookie = this.requestFbpCookie;
+    if (cookie == null || cookie.isEmpty() || !fbp.startsWith(cookie)) {
+      return false;
+    }
+    // ParamBuilder adds the appendix after a dot, or straight after a cookie that ends in one.
+    String rest = fbp.substring(cookie.length());
+    if (rest.startsWith(".")) {
+      rest = rest.substring(1);
+    }
+    return rest.indexOf('.') < 0;
   }
 
   /**
