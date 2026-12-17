@@ -120,9 +120,12 @@ public class EventRequest {
     if (gson != null) {
       return gson;
     } else {
+      // excludeFieldsWithModifiers replaces Gson's default STATIC | TRANSIENT exclusion, so
+      // TRANSIENT must be listed: Event keeps its request context and ParamBuilder in
+      // transient fields that must never reach the wire payload.
       gson =
           new GsonBuilder()
-              .excludeFieldsWithModifiers(Modifier.STATIC, Modifier.PROTECTED)
+              .excludeFieldsWithModifiers(Modifier.STATIC, Modifier.PROTECTED, Modifier.TRANSIENT)
               .disableHtmlEscaping()
               .registerTypeAdapter(CustomData.class, new CustomDataAdapter())
               .registerTypeAdapter(AppData.class, new AppDataAdapter())
