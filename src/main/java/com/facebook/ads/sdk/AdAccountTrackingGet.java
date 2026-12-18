@@ -40,23 +40,25 @@ import com.facebook.ads.sdk.APIException.MalformedResponseException;
  * pull request for this class.
  *
  */
-public class AdCampaignDelete extends APINode {
-  @SerializedName("success")
-  private Boolean mSuccess = null;
+public class AdAccountTrackingGet extends APINode {
+  @SerializedName("data")
+  private List<Object> mData = null;
+  @SerializedName("paging")
+  private Object mPaging = null;
   protected static Gson gson = null;
 
-  public AdCampaignDelete() {
+  public AdAccountTrackingGet() {
   }
 
   public String getId() {
     return null;
   }
-  public static AdCampaignDelete loadJSON(String json, APIContext context, String header) {
-    AdCampaignDelete adCampaignDelete = getGson().fromJson(json, AdCampaignDelete.class);
+  public static AdAccountTrackingGet loadJSON(String json, APIContext context, String header) {
+    AdAccountTrackingGet adAccountTrackingGet = getGson().fromJson(json, AdAccountTrackingGet.class);
     if (context.isDebug()) {
       JsonParser parser = new JsonParser();
       JsonElement o1 = parser.parse(json);
-      JsonElement o2 = parser.parse(adCampaignDelete.toString());
+      JsonElement o2 = parser.parse(adAccountTrackingGet.toString());
       if (o1.getAsJsonObject().get("__fb_trace_id__") != null) {
         o2.getAsJsonObject().add("__fb_trace_id__", o1.getAsJsonObject().get("__fb_trace_id__"));
       }
@@ -66,14 +68,14 @@ public class AdCampaignDelete extends APINode {
         context.log("[Object]" + o2);
       }
     }
-    adCampaignDelete.context = context;
-    adCampaignDelete.rawValue = json;
-    adCampaignDelete.header = header;
-    return adCampaignDelete;
+    adAccountTrackingGet.context = context;
+    adAccountTrackingGet.rawValue = json;
+    adAccountTrackingGet.header = header;
+    return adAccountTrackingGet;
   }
 
-  public static APINodeList<AdCampaignDelete> parseResponse(String json, APIContext context, APIRequest request, String header) throws MalformedResponseException {
-    APINodeList<AdCampaignDelete> adCampaignDeletes = new APINodeList<AdCampaignDelete>(request, json, header);
+  public static APINodeList<AdAccountTrackingGet> parseResponse(String json, APIContext context, APIRequest request, String header) throws MalformedResponseException {
+    APINodeList<AdAccountTrackingGet> adAccountTrackingGets = new APINodeList<AdAccountTrackingGet>(request, json, header);
     JsonArray arr;
     JsonObject obj;
     JsonParser parser = new JsonParser();
@@ -84,9 +86,9 @@ public class AdCampaignDelete extends APINode {
         // First, check if it's a pure JSON Array
         arr = result.getAsJsonArray();
         for (int i = 0; i < arr.size(); i++) {
-          adCampaignDeletes.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
+          adAccountTrackingGets.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
         };
-        return adCampaignDeletes;
+        return adAccountTrackingGets;
       } else if (result.isJsonObject()) {
         obj = result.getAsJsonObject();
         if (obj.has("data")) {
@@ -96,20 +98,20 @@ public class AdCampaignDelete extends APINode {
                 JsonObject cursors = paging.get("cursors").getAsJsonObject();
                 String before = cursors.has("before") ? cursors.get("before").getAsString() : null;
                 String after = cursors.has("after") ? cursors.get("after").getAsString() : null;
-                adCampaignDeletes.setCursors(before, after);
+                adAccountTrackingGets.setCursors(before, after);
             }
             String previous = paging.has("previous") ? paging.get("previous").getAsString() : null;
             String next = paging.has("next") ? paging.get("next").getAsString() : null;
-            adCampaignDeletes.setPaging(previous, next);
+            adAccountTrackingGets.setPaging(previous, next);
             if (context.hasAppSecret()) {
-              adCampaignDeletes.setAppSecret(context.getAppSecretProof());
+              adAccountTrackingGets.setAppSecret(context.getAppSecretProof());
             }
           }
           if (obj.get("data").isJsonArray()) {
             // Second, check if it's a JSON array with "data"
             arr = obj.get("data").getAsJsonArray();
             for (int i = 0; i < arr.size(); i++) {
-              adCampaignDeletes.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
+              adAccountTrackingGets.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
             };
           } else if (obj.get("data").isJsonObject()) {
             // Third, check if it's a JSON object with "data"
@@ -120,23 +122,23 @@ public class AdCampaignDelete extends APINode {
                 isRedownload = true;
                 obj = obj.getAsJsonObject(s);
                 for (Map.Entry<String, JsonElement> entry : obj.entrySet()) {
-                  adCampaignDeletes.add(loadJSON(entry.getValue().toString(), context, header));
+                  adAccountTrackingGets.add(loadJSON(entry.getValue().toString(), context, header));
                 }
                 break;
               }
             }
             if (!isRedownload) {
-              adCampaignDeletes.add(loadJSON(obj.toString(), context, header));
+              adAccountTrackingGets.add(loadJSON(obj.toString(), context, header));
             }
           }
-          return adCampaignDeletes;
+          return adAccountTrackingGets;
         } else if (obj.has("images")) {
           // Fourth, check if it's a map of image objects
           obj = obj.get("images").getAsJsonObject();
           for (Map.Entry<String, JsonElement> entry : obj.entrySet()) {
-              adCampaignDeletes.add(loadJSON(entry.getValue().toString(), context, header));
+              adAccountTrackingGets.add(loadJSON(entry.getValue().toString(), context, header));
           }
-          return adCampaignDeletes;
+          return adAccountTrackingGets;
         } else {
           // Fifth, check if it's an array of objects indexed by id
           boolean isIdIndexedArray = true;
@@ -153,20 +155,20 @@ public class AdCampaignDelete extends APINode {
               value.getAsJsonObject().get("id") != null &&
               value.getAsJsonObject().get("id").getAsString().equals(key)
             ) {
-              adCampaignDeletes.add(loadJSON(value.toString(), context, header));
+              adAccountTrackingGets.add(loadJSON(value.toString(), context, header));
             } else {
               isIdIndexedArray = false;
               break;
             }
           }
           if (isIdIndexedArray) {
-            return adCampaignDeletes;
+            return adAccountTrackingGets;
           }
 
           // Sixth, check if it's pure JsonObject
-          adCampaignDeletes.clear();
-          adCampaignDeletes.add(loadJSON(json, context, header));
-          return adCampaignDeletes;
+          adAccountTrackingGets.clear();
+          adAccountTrackingGets.add(loadJSON(json, context, header));
+          return adAccountTrackingGets;
         }
       }
     } catch (Exception e) {
@@ -194,12 +196,21 @@ public class AdCampaignDelete extends APINode {
   }
 
 
-  public Boolean getFieldSuccess() {
-    return mSuccess;
+  public List<Object> getFieldData() {
+    return mData;
   }
 
-  public AdCampaignDelete setFieldSuccess(Boolean value) {
-    this.mSuccess = value;
+  public AdAccountTrackingGet setFieldData(List<Object> value) {
+    this.mData = value;
+    return this;
+  }
+
+  public Object getFieldPaging() {
+    return mPaging;
+  }
+
+  public AdAccountTrackingGet setFieldPaging(Object value) {
+    this.mPaging = value;
     return this;
   }
 
@@ -219,17 +230,18 @@ public class AdCampaignDelete extends APINode {
     return gson;
   }
 
-  public AdCampaignDelete copyFrom(AdCampaignDelete instance) {
-    this.mSuccess = instance.mSuccess;
+  public AdAccountTrackingGet copyFrom(AdAccountTrackingGet instance) {
+    this.mData = instance.mData;
+    this.mPaging = instance.mPaging;
     this.context = instance.context;
     this.rawValue = instance.rawValue;
     return this;
   }
 
-  public static APIRequest.ResponseParser<AdCampaignDelete> getParser() {
-    return new APIRequest.ResponseParser<AdCampaignDelete>() {
-      public APINodeList<AdCampaignDelete> parseResponse(String response, APIContext context, APIRequest<AdCampaignDelete> request, String header) throws MalformedResponseException {
-        return AdCampaignDelete.parseResponse(response, context, request, header);
+  public static APIRequest.ResponseParser<AdAccountTrackingGet> getParser() {
+    return new APIRequest.ResponseParser<AdAccountTrackingGet>() {
+      public APINodeList<AdAccountTrackingGet> parseResponse(String response, APIContext context, APIRequest<AdAccountTrackingGet> request, String header) throws MalformedResponseException {
+        return AdAccountTrackingGet.parseResponse(response, context, request, header);
       }
     };
   }

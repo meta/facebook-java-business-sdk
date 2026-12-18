@@ -61,6 +61,8 @@ public class AdPromotedObject extends APINode {
   private String mDatasetSplitId = null;
   @SerializedName("dataset_split_ids")
   private List<String> mDatasetSplitIds = null;
+  @SerializedName("dataset_split_specs")
+  private List<Map<String, String>> mDatasetSplitSpecs = null;
   @SerializedName("event_id")
   private String mEventId = null;
   @SerializedName("full_funnel_objective")
@@ -385,6 +387,15 @@ public class AdPromotedObject extends APINode {
 
   public AdPromotedObject setFieldDatasetSplitIds(List<String> value) {
     this.mDatasetSplitIds = value;
+    return this;
+  }
+
+  public List<Map<String, String>> getFieldDatasetSplitSpecs() {
+    return mDatasetSplitSpecs;
+  }
+
+  public AdPromotedObject setFieldDatasetSplitSpecs(List<Map<String, String>> value) {
+    this.mDatasetSplitSpecs = value;
     return this;
   }
 
@@ -1021,6 +1032,7 @@ public class AdPromotedObject extends APINode {
     this.mCustomEventType = instance.mCustomEventType;
     this.mDatasetSplitId = instance.mDatasetSplitId;
     this.mDatasetSplitIds = instance.mDatasetSplitIds;
+    this.mDatasetSplitSpecs = instance.mDatasetSplitSpecs;
     this.mEventId = instance.mEventId;
     this.mFullFunnelObjective = instance.mFullFunnelObjective;
     this.mFundraiserCampaignId = instance.mFundraiserCampaignId;

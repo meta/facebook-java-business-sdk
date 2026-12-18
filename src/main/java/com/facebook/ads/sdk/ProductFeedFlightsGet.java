@@ -40,31 +40,27 @@ import com.facebook.ads.sdk.APIException.MalformedResponseException;
  * pull request for this class.
  *
  */
-public class ALMGuidance extends APINode {
-  @SerializedName("ad_account_id")
-  private String mAdAccountId = null;
-  @SerializedName("guidances")
-  private List<Object> mGuidances = null;
-  @SerializedName("opportunity_score")
-  private Double mOpportunityScore = null;
-  @SerializedName("parent_advertiser_id")
-  private String mParentAdvertiserId = null;
-  @SerializedName("parent_advertiser_name")
-  private String mParentAdvertiserName = null;
+public class ProductFeedFlightsGet extends APINode {
+  @SerializedName("data")
+  private List<Object> mData = null;
+  @SerializedName("paging")
+  private Object mPaging = null;
+  @SerializedName("summary")
+  private Object mSummary = null;
   protected static Gson gson = null;
 
-  public ALMGuidance() {
+  public ProductFeedFlightsGet() {
   }
 
   public String getId() {
     return null;
   }
-  public static ALMGuidance loadJSON(String json, APIContext context, String header) {
-    ALMGuidance almGuidance = getGson().fromJson(json, ALMGuidance.class);
+  public static ProductFeedFlightsGet loadJSON(String json, APIContext context, String header) {
+    ProductFeedFlightsGet productFeedFlightsGet = getGson().fromJson(json, ProductFeedFlightsGet.class);
     if (context.isDebug()) {
       JsonParser parser = new JsonParser();
       JsonElement o1 = parser.parse(json);
-      JsonElement o2 = parser.parse(almGuidance.toString());
+      JsonElement o2 = parser.parse(productFeedFlightsGet.toString());
       if (o1.getAsJsonObject().get("__fb_trace_id__") != null) {
         o2.getAsJsonObject().add("__fb_trace_id__", o1.getAsJsonObject().get("__fb_trace_id__"));
       }
@@ -74,14 +70,14 @@ public class ALMGuidance extends APINode {
         context.log("[Object]" + o2);
       }
     }
-    almGuidance.context = context;
-    almGuidance.rawValue = json;
-    almGuidance.header = header;
-    return almGuidance;
+    productFeedFlightsGet.context = context;
+    productFeedFlightsGet.rawValue = json;
+    productFeedFlightsGet.header = header;
+    return productFeedFlightsGet;
   }
 
-  public static APINodeList<ALMGuidance> parseResponse(String json, APIContext context, APIRequest request, String header) throws MalformedResponseException {
-    APINodeList<ALMGuidance> almGuidances = new APINodeList<ALMGuidance>(request, json, header);
+  public static APINodeList<ProductFeedFlightsGet> parseResponse(String json, APIContext context, APIRequest request, String header) throws MalformedResponseException {
+    APINodeList<ProductFeedFlightsGet> productFeedFlightsGets = new APINodeList<ProductFeedFlightsGet>(request, json, header);
     JsonArray arr;
     JsonObject obj;
     JsonParser parser = new JsonParser();
@@ -92,9 +88,9 @@ public class ALMGuidance extends APINode {
         // First, check if it's a pure JSON Array
         arr = result.getAsJsonArray();
         for (int i = 0; i < arr.size(); i++) {
-          almGuidances.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
+          productFeedFlightsGets.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
         };
-        return almGuidances;
+        return productFeedFlightsGets;
       } else if (result.isJsonObject()) {
         obj = result.getAsJsonObject();
         if (obj.has("data")) {
@@ -104,20 +100,20 @@ public class ALMGuidance extends APINode {
                 JsonObject cursors = paging.get("cursors").getAsJsonObject();
                 String before = cursors.has("before") ? cursors.get("before").getAsString() : null;
                 String after = cursors.has("after") ? cursors.get("after").getAsString() : null;
-                almGuidances.setCursors(before, after);
+                productFeedFlightsGets.setCursors(before, after);
             }
             String previous = paging.has("previous") ? paging.get("previous").getAsString() : null;
             String next = paging.has("next") ? paging.get("next").getAsString() : null;
-            almGuidances.setPaging(previous, next);
+            productFeedFlightsGets.setPaging(previous, next);
             if (context.hasAppSecret()) {
-              almGuidances.setAppSecret(context.getAppSecretProof());
+              productFeedFlightsGets.setAppSecret(context.getAppSecretProof());
             }
           }
           if (obj.get("data").isJsonArray()) {
             // Second, check if it's a JSON array with "data"
             arr = obj.get("data").getAsJsonArray();
             for (int i = 0; i < arr.size(); i++) {
-              almGuidances.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
+              productFeedFlightsGets.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
             };
           } else if (obj.get("data").isJsonObject()) {
             // Third, check if it's a JSON object with "data"
@@ -128,23 +124,23 @@ public class ALMGuidance extends APINode {
                 isRedownload = true;
                 obj = obj.getAsJsonObject(s);
                 for (Map.Entry<String, JsonElement> entry : obj.entrySet()) {
-                  almGuidances.add(loadJSON(entry.getValue().toString(), context, header));
+                  productFeedFlightsGets.add(loadJSON(entry.getValue().toString(), context, header));
                 }
                 break;
               }
             }
             if (!isRedownload) {
-              almGuidances.add(loadJSON(obj.toString(), context, header));
+              productFeedFlightsGets.add(loadJSON(obj.toString(), context, header));
             }
           }
-          return almGuidances;
+          return productFeedFlightsGets;
         } else if (obj.has("images")) {
           // Fourth, check if it's a map of image objects
           obj = obj.get("images").getAsJsonObject();
           for (Map.Entry<String, JsonElement> entry : obj.entrySet()) {
-              almGuidances.add(loadJSON(entry.getValue().toString(), context, header));
+              productFeedFlightsGets.add(loadJSON(entry.getValue().toString(), context, header));
           }
-          return almGuidances;
+          return productFeedFlightsGets;
         } else {
           // Fifth, check if it's an array of objects indexed by id
           boolean isIdIndexedArray = true;
@@ -161,20 +157,20 @@ public class ALMGuidance extends APINode {
               value.getAsJsonObject().get("id") != null &&
               value.getAsJsonObject().get("id").getAsString().equals(key)
             ) {
-              almGuidances.add(loadJSON(value.toString(), context, header));
+              productFeedFlightsGets.add(loadJSON(value.toString(), context, header));
             } else {
               isIdIndexedArray = false;
               break;
             }
           }
           if (isIdIndexedArray) {
-            return almGuidances;
+            return productFeedFlightsGets;
           }
 
           // Sixth, check if it's pure JsonObject
-          almGuidances.clear();
-          almGuidances.add(loadJSON(json, context, header));
-          return almGuidances;
+          productFeedFlightsGets.clear();
+          productFeedFlightsGets.add(loadJSON(json, context, header));
+          return productFeedFlightsGets;
         }
       }
     } catch (Exception e) {
@@ -202,52 +198,55 @@ public class ALMGuidance extends APINode {
   }
 
 
-  public String getFieldAdAccountId() {
-    return mAdAccountId;
+  public List<Object> getFieldData() {
+    return mData;
   }
 
-  public ALMGuidance setFieldAdAccountId(String value) {
-    this.mAdAccountId = value;
+  public ProductFeedFlightsGet setFieldData(List<Object> value) {
+    this.mData = value;
     return this;
   }
 
-  public List<Object> getFieldGuidances() {
-    return mGuidances;
+  public Object getFieldPaging() {
+    return mPaging;
   }
 
-  public ALMGuidance setFieldGuidances(List<Object> value) {
-    this.mGuidances = value;
+  public ProductFeedFlightsGet setFieldPaging(Object value) {
+    this.mPaging = value;
     return this;
   }
 
-  public Double getFieldOpportunityScore() {
-    return mOpportunityScore;
+  public Object getFieldSummary() {
+    return mSummary;
   }
 
-  public ALMGuidance setFieldOpportunityScore(Double value) {
-    this.mOpportunityScore = value;
-    return this;
-  }
-
-  public String getFieldParentAdvertiserId() {
-    return mParentAdvertiserId;
-  }
-
-  public ALMGuidance setFieldParentAdvertiserId(String value) {
-    this.mParentAdvertiserId = value;
-    return this;
-  }
-
-  public String getFieldParentAdvertiserName() {
-    return mParentAdvertiserName;
-  }
-
-  public ALMGuidance setFieldParentAdvertiserName(String value) {
-    this.mParentAdvertiserName = value;
+  public ProductFeedFlightsGet setFieldSummary(Object value) {
+    this.mSummary = value;
     return this;
   }
 
 
+
+  public static enum EnumDisplayFormat {
+      @SerializedName("CAROUSEL_AD")
+      VALUE_CAROUSEL_AD("CAROUSEL_AD"),
+      @SerializedName("SHOPS_PDP")
+      VALUE_SHOPS_PDP("SHOPS_PDP"),
+      @SerializedName("SINGLE_AD")
+      VALUE_SINGLE_AD("SINGLE_AD"),
+      ;
+
+      private String value;
+
+      private EnumDisplayFormat(String value) {
+        this.value = value;
+      }
+
+      @Override
+      public String toString() {
+        return value;
+      }
+  }
 
 
   synchronized /*package*/ static Gson getGson() {
@@ -263,21 +262,19 @@ public class ALMGuidance extends APINode {
     return gson;
   }
 
-  public ALMGuidance copyFrom(ALMGuidance instance) {
-    this.mAdAccountId = instance.mAdAccountId;
-    this.mGuidances = instance.mGuidances;
-    this.mOpportunityScore = instance.mOpportunityScore;
-    this.mParentAdvertiserId = instance.mParentAdvertiserId;
-    this.mParentAdvertiserName = instance.mParentAdvertiserName;
+  public ProductFeedFlightsGet copyFrom(ProductFeedFlightsGet instance) {
+    this.mData = instance.mData;
+    this.mPaging = instance.mPaging;
+    this.mSummary = instance.mSummary;
     this.context = instance.context;
     this.rawValue = instance.rawValue;
     return this;
   }
 
-  public static APIRequest.ResponseParser<ALMGuidance> getParser() {
-    return new APIRequest.ResponseParser<ALMGuidance>() {
-      public APINodeList<ALMGuidance> parseResponse(String response, APIContext context, APIRequest<ALMGuidance> request, String header) throws MalformedResponseException {
-        return ALMGuidance.parseResponse(response, context, request, header);
+  public static APIRequest.ResponseParser<ProductFeedFlightsGet> getParser() {
+    return new APIRequest.ResponseParser<ProductFeedFlightsGet>() {
+      public APINodeList<ProductFeedFlightsGet> parseResponse(String response, APIContext context, APIRequest<ProductFeedFlightsGet> request, String header) throws MalformedResponseException {
+        return ProductFeedFlightsGet.parseResponse(response, context, request, header);
       }
     };
   }

@@ -40,27 +40,27 @@ import com.facebook.ads.sdk.APIException.MalformedResponseException;
  * pull request for this class.
  *
  */
-public class CreativeGenerationsGet extends APINode {
-  @SerializedName("applied_config")
-  private Object mAppliedConfig = null;
-  @SerializedName("creative_strategies")
-  private List<Object> mCreativeStrategies = null;
-  @SerializedName("generation_request_id")
-  private String mGenerationRequestId = null;
+public class ProductCatalogFlightsGet extends APINode {
+  @SerializedName("data")
+  private List<Object> mData = null;
+  @SerializedName("paging")
+  private Object mPaging = null;
+  @SerializedName("summary")
+  private Object mSummary = null;
   protected static Gson gson = null;
 
-  public CreativeGenerationsGet() {
+  public ProductCatalogFlightsGet() {
   }
 
   public String getId() {
     return null;
   }
-  public static CreativeGenerationsGet loadJSON(String json, APIContext context, String header) {
-    CreativeGenerationsGet creativeGenerationsGet = getGson().fromJson(json, CreativeGenerationsGet.class);
+  public static ProductCatalogFlightsGet loadJSON(String json, APIContext context, String header) {
+    ProductCatalogFlightsGet productCatalogFlightsGet = getGson().fromJson(json, ProductCatalogFlightsGet.class);
     if (context.isDebug()) {
       JsonParser parser = new JsonParser();
       JsonElement o1 = parser.parse(json);
-      JsonElement o2 = parser.parse(creativeGenerationsGet.toString());
+      JsonElement o2 = parser.parse(productCatalogFlightsGet.toString());
       if (o1.getAsJsonObject().get("__fb_trace_id__") != null) {
         o2.getAsJsonObject().add("__fb_trace_id__", o1.getAsJsonObject().get("__fb_trace_id__"));
       }
@@ -70,14 +70,14 @@ public class CreativeGenerationsGet extends APINode {
         context.log("[Object]" + o2);
       }
     }
-    creativeGenerationsGet.context = context;
-    creativeGenerationsGet.rawValue = json;
-    creativeGenerationsGet.header = header;
-    return creativeGenerationsGet;
+    productCatalogFlightsGet.context = context;
+    productCatalogFlightsGet.rawValue = json;
+    productCatalogFlightsGet.header = header;
+    return productCatalogFlightsGet;
   }
 
-  public static APINodeList<CreativeGenerationsGet> parseResponse(String json, APIContext context, APIRequest request, String header) throws MalformedResponseException {
-    APINodeList<CreativeGenerationsGet> creativeGenerationsGets = new APINodeList<CreativeGenerationsGet>(request, json, header);
+  public static APINodeList<ProductCatalogFlightsGet> parseResponse(String json, APIContext context, APIRequest request, String header) throws MalformedResponseException {
+    APINodeList<ProductCatalogFlightsGet> productCatalogFlightsGets = new APINodeList<ProductCatalogFlightsGet>(request, json, header);
     JsonArray arr;
     JsonObject obj;
     JsonParser parser = new JsonParser();
@@ -88,9 +88,9 @@ public class CreativeGenerationsGet extends APINode {
         // First, check if it's a pure JSON Array
         arr = result.getAsJsonArray();
         for (int i = 0; i < arr.size(); i++) {
-          creativeGenerationsGets.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
+          productCatalogFlightsGets.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
         };
-        return creativeGenerationsGets;
+        return productCatalogFlightsGets;
       } else if (result.isJsonObject()) {
         obj = result.getAsJsonObject();
         if (obj.has("data")) {
@@ -100,20 +100,20 @@ public class CreativeGenerationsGet extends APINode {
                 JsonObject cursors = paging.get("cursors").getAsJsonObject();
                 String before = cursors.has("before") ? cursors.get("before").getAsString() : null;
                 String after = cursors.has("after") ? cursors.get("after").getAsString() : null;
-                creativeGenerationsGets.setCursors(before, after);
+                productCatalogFlightsGets.setCursors(before, after);
             }
             String previous = paging.has("previous") ? paging.get("previous").getAsString() : null;
             String next = paging.has("next") ? paging.get("next").getAsString() : null;
-            creativeGenerationsGets.setPaging(previous, next);
+            productCatalogFlightsGets.setPaging(previous, next);
             if (context.hasAppSecret()) {
-              creativeGenerationsGets.setAppSecret(context.getAppSecretProof());
+              productCatalogFlightsGets.setAppSecret(context.getAppSecretProof());
             }
           }
           if (obj.get("data").isJsonArray()) {
             // Second, check if it's a JSON array with "data"
             arr = obj.get("data").getAsJsonArray();
             for (int i = 0; i < arr.size(); i++) {
-              creativeGenerationsGets.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
+              productCatalogFlightsGets.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
             };
           } else if (obj.get("data").isJsonObject()) {
             // Third, check if it's a JSON object with "data"
@@ -124,23 +124,23 @@ public class CreativeGenerationsGet extends APINode {
                 isRedownload = true;
                 obj = obj.getAsJsonObject(s);
                 for (Map.Entry<String, JsonElement> entry : obj.entrySet()) {
-                  creativeGenerationsGets.add(loadJSON(entry.getValue().toString(), context, header));
+                  productCatalogFlightsGets.add(loadJSON(entry.getValue().toString(), context, header));
                 }
                 break;
               }
             }
             if (!isRedownload) {
-              creativeGenerationsGets.add(loadJSON(obj.toString(), context, header));
+              productCatalogFlightsGets.add(loadJSON(obj.toString(), context, header));
             }
           }
-          return creativeGenerationsGets;
+          return productCatalogFlightsGets;
         } else if (obj.has("images")) {
           // Fourth, check if it's a map of image objects
           obj = obj.get("images").getAsJsonObject();
           for (Map.Entry<String, JsonElement> entry : obj.entrySet()) {
-              creativeGenerationsGets.add(loadJSON(entry.getValue().toString(), context, header));
+              productCatalogFlightsGets.add(loadJSON(entry.getValue().toString(), context, header));
           }
-          return creativeGenerationsGets;
+          return productCatalogFlightsGets;
         } else {
           // Fifth, check if it's an array of objects indexed by id
           boolean isIdIndexedArray = true;
@@ -157,20 +157,20 @@ public class CreativeGenerationsGet extends APINode {
               value.getAsJsonObject().get("id") != null &&
               value.getAsJsonObject().get("id").getAsString().equals(key)
             ) {
-              creativeGenerationsGets.add(loadJSON(value.toString(), context, header));
+              productCatalogFlightsGets.add(loadJSON(value.toString(), context, header));
             } else {
               isIdIndexedArray = false;
               break;
             }
           }
           if (isIdIndexedArray) {
-            return creativeGenerationsGets;
+            return productCatalogFlightsGets;
           }
 
           // Sixth, check if it's pure JsonObject
-          creativeGenerationsGets.clear();
-          creativeGenerationsGets.add(loadJSON(json, context, header));
-          return creativeGenerationsGets;
+          productCatalogFlightsGets.clear();
+          productCatalogFlightsGets.add(loadJSON(json, context, header));
+          return productCatalogFlightsGets;
         }
       }
     } catch (Exception e) {
@@ -198,34 +198,55 @@ public class CreativeGenerationsGet extends APINode {
   }
 
 
-  public Object getFieldAppliedConfig() {
-    return mAppliedConfig;
+  public List<Object> getFieldData() {
+    return mData;
   }
 
-  public CreativeGenerationsGet setFieldAppliedConfig(Object value) {
-    this.mAppliedConfig = value;
+  public ProductCatalogFlightsGet setFieldData(List<Object> value) {
+    this.mData = value;
     return this;
   }
 
-  public List<Object> getFieldCreativeStrategies() {
-    return mCreativeStrategies;
+  public Object getFieldPaging() {
+    return mPaging;
   }
 
-  public CreativeGenerationsGet setFieldCreativeStrategies(List<Object> value) {
-    this.mCreativeStrategies = value;
+  public ProductCatalogFlightsGet setFieldPaging(Object value) {
+    this.mPaging = value;
     return this;
   }
 
-  public String getFieldGenerationRequestId() {
-    return mGenerationRequestId;
+  public Object getFieldSummary() {
+    return mSummary;
   }
 
-  public CreativeGenerationsGet setFieldGenerationRequestId(String value) {
-    this.mGenerationRequestId = value;
+  public ProductCatalogFlightsGet setFieldSummary(Object value) {
+    this.mSummary = value;
     return this;
   }
 
 
+
+  public static enum EnumDisplayFormat {
+      @SerializedName("CAROUSEL_AD")
+      VALUE_CAROUSEL_AD("CAROUSEL_AD"),
+      @SerializedName("SHOPS_PDP")
+      VALUE_SHOPS_PDP("SHOPS_PDP"),
+      @SerializedName("SINGLE_AD")
+      VALUE_SINGLE_AD("SINGLE_AD"),
+      ;
+
+      private String value;
+
+      private EnumDisplayFormat(String value) {
+        this.value = value;
+      }
+
+      @Override
+      public String toString() {
+        return value;
+      }
+  }
 
 
   synchronized /*package*/ static Gson getGson() {
@@ -241,19 +262,19 @@ public class CreativeGenerationsGet extends APINode {
     return gson;
   }
 
-  public CreativeGenerationsGet copyFrom(CreativeGenerationsGet instance) {
-    this.mAppliedConfig = instance.mAppliedConfig;
-    this.mCreativeStrategies = instance.mCreativeStrategies;
-    this.mGenerationRequestId = instance.mGenerationRequestId;
+  public ProductCatalogFlightsGet copyFrom(ProductCatalogFlightsGet instance) {
+    this.mData = instance.mData;
+    this.mPaging = instance.mPaging;
+    this.mSummary = instance.mSummary;
     this.context = instance.context;
     this.rawValue = instance.rawValue;
     return this;
   }
 
-  public static APIRequest.ResponseParser<CreativeGenerationsGet> getParser() {
-    return new APIRequest.ResponseParser<CreativeGenerationsGet>() {
-      public APINodeList<CreativeGenerationsGet> parseResponse(String response, APIContext context, APIRequest<CreativeGenerationsGet> request, String header) throws MalformedResponseException {
-        return CreativeGenerationsGet.parseResponse(response, context, request, header);
+  public static APIRequest.ResponseParser<ProductCatalogFlightsGet> getParser() {
+    return new APIRequest.ResponseParser<ProductCatalogFlightsGet>() {
+      public APINodeList<ProductCatalogFlightsGet> parseResponse(String response, APIContext context, APIRequest<ProductCatalogFlightsGet> request, String header) throws MalformedResponseException {
+        return ProductCatalogFlightsGet.parseResponse(response, context, request, header);
       }
     };
   }

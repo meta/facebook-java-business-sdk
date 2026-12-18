@@ -2878,6 +2878,7 @@ public class BusinessUser extends APINode {
       "primary_funding_id",
       "purchase_order_number",
       "service_pricing_policy",
+      "service_pricing_policy_info",
       "status",
       "template_auto_archival_enabled",
       "timezone_id",
@@ -3155,6 +3156,13 @@ public class BusinessUser extends APINode {
     }
     public APIRequestGetAssignedWhatsAppBusinessAccounts requestServicePricingPolicyField (boolean value) {
       this.requestField("service_pricing_policy", value);
+      return this;
+    }
+    public APIRequestGetAssignedWhatsAppBusinessAccounts requestServicePricingPolicyInfoField () {
+      return this.requestServicePricingPolicyInfoField(true);
+    }
+    public APIRequestGetAssignedWhatsAppBusinessAccounts requestServicePricingPolicyInfoField (boolean value) {
+      this.requestField("service_pricing_policy_info", value);
       return this;
     }
     public APIRequestGetAssignedWhatsAppBusinessAccounts requestStatusField () {

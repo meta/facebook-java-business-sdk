@@ -136,13 +136,19 @@ public class AdsInsights extends APINode {
   @SerializedName("configurable_creative_format_performance_clicks")
   private String mConfigurableCreativeFormatPerformanceClicks = null;
   @SerializedName("configurable_creative_format_performance_conversions")
-  private String mConfigurableCreativeFormatPerformanceConversions = null;
+  private List<AdsActionStats> mConfigurableCreativeFormatPerformanceConversions = null;
   @SerializedName("configurable_creative_format_performance_converters")
-  private String mConfigurableCreativeFormatPerformanceConverters = null;
+  private List<AdsActionStats> mConfigurableCreativeFormatPerformanceConverters = null;
   @SerializedName("configurable_creative_format_performance_impressions")
   private String mConfigurableCreativeFormatPerformanceImpressions = null;
   @SerializedName("configurable_creative_format_performance_spend")
   private String mConfigurableCreativeFormatPerformanceSpend = null;
+  @SerializedName("configurable_net_new_reach")
+  private String mConfigurableNetNewReach = null;
+  @SerializedName("configurable_net_new_reach_fraction")
+  private String mConfigurableNetNewReachFraction = null;
+  @SerializedName("configurable_net_new_reach_returning")
+  private String mConfigurableNetNewReachReturning = null;
   @SerializedName("configurable_placement_ptc_conversions")
   private String mConfigurablePlacementPtcConversions = null;
   @SerializedName("configurable_placement_ptc_converters")
@@ -636,6 +642,8 @@ public class AdsInsights extends APINode {
   private String mMmm = null;
   @SerializedName("msa_seller_name")
   private String mMsaSellerName = null;
+  @SerializedName("net_new_reach_period_start")
+  private String mNetNewReachPeriodStart = null;
   @SerializedName("overlap_segment")
   private String mOverlapSegment = null;
   @SerializedName("pa_creator_ig_handle")
@@ -1365,24 +1373,34 @@ public class AdsInsights extends APINode {
     return this;
   }
 
-  public String getFieldConfigurableCreativeFormatPerformanceConversions() {
+  public List<AdsActionStats> getFieldConfigurableCreativeFormatPerformanceConversions() {
     return mConfigurableCreativeFormatPerformanceConversions;
   }
 
-  public AdsInsights setFieldConfigurableCreativeFormatPerformanceConversions(String value) {
+  public AdsInsights setFieldConfigurableCreativeFormatPerformanceConversions(List<AdsActionStats> value) {
     this.mConfigurableCreativeFormatPerformanceConversions = value;
     return this;
   }
 
-  public String getFieldConfigurableCreativeFormatPerformanceConverters() {
+  public AdsInsights setFieldConfigurableCreativeFormatPerformanceConversions(String value) {
+    Type type = new TypeToken<List<AdsActionStats>>(){}.getType();
+    this.mConfigurableCreativeFormatPerformanceConversions = AdsActionStats.getGson().fromJson(value, type);
+    return this;
+  }
+  public List<AdsActionStats> getFieldConfigurableCreativeFormatPerformanceConverters() {
     return mConfigurableCreativeFormatPerformanceConverters;
   }
 
-  public AdsInsights setFieldConfigurableCreativeFormatPerformanceConverters(String value) {
+  public AdsInsights setFieldConfigurableCreativeFormatPerformanceConverters(List<AdsActionStats> value) {
     this.mConfigurableCreativeFormatPerformanceConverters = value;
     return this;
   }
 
+  public AdsInsights setFieldConfigurableCreativeFormatPerformanceConverters(String value) {
+    Type type = new TypeToken<List<AdsActionStats>>(){}.getType();
+    this.mConfigurableCreativeFormatPerformanceConverters = AdsActionStats.getGson().fromJson(value, type);
+    return this;
+  }
   public String getFieldConfigurableCreativeFormatPerformanceImpressions() {
     return mConfigurableCreativeFormatPerformanceImpressions;
   }
@@ -1398,6 +1416,33 @@ public class AdsInsights extends APINode {
 
   public AdsInsights setFieldConfigurableCreativeFormatPerformanceSpend(String value) {
     this.mConfigurableCreativeFormatPerformanceSpend = value;
+    return this;
+  }
+
+  public String getFieldConfigurableNetNewReach() {
+    return mConfigurableNetNewReach;
+  }
+
+  public AdsInsights setFieldConfigurableNetNewReach(String value) {
+    this.mConfigurableNetNewReach = value;
+    return this;
+  }
+
+  public String getFieldConfigurableNetNewReachFraction() {
+    return mConfigurableNetNewReachFraction;
+  }
+
+  public AdsInsights setFieldConfigurableNetNewReachFraction(String value) {
+    this.mConfigurableNetNewReachFraction = value;
+    return this;
+  }
+
+  public String getFieldConfigurableNetNewReachReturning() {
+    return mConfigurableNetNewReachReturning;
+  }
+
+  public AdsInsights setFieldConfigurableNetNewReachReturning(String value) {
+    this.mConfigurableNetNewReachReturning = value;
     return this;
   }
 
@@ -3690,6 +3735,10 @@ public class AdsInsights extends APINode {
     return mMsaSellerName;
   }
 
+  public String getFieldNetNewReachPeriodStart() {
+    return mNetNewReachPeriodStart;
+  }
+
   public String getFieldOverlapSegment() {
     return mOverlapSegment;
   }
@@ -4110,6 +4159,8 @@ public class AdsInsights extends APINode {
       VALUE_MMM("mmm"),
       @SerializedName("msa_seller_name")
       VALUE_MSA_SELLER_NAME("msa_seller_name"),
+      @SerializedName("net_new_reach_period_start")
+      VALUE_NET_NEW_REACH_PERIOD_START("net_new_reach_period_start"),
       @SerializedName("overlap_segment")
       VALUE_OVERLAP_SEGMENT("overlap_segment"),
       @SerializedName("pa_creator_ig_handle")
@@ -4395,6 +4446,9 @@ public class AdsInsights extends APINode {
     this.mConfigurableCreativeFormatPerformanceConverters = instance.mConfigurableCreativeFormatPerformanceConverters;
     this.mConfigurableCreativeFormatPerformanceImpressions = instance.mConfigurableCreativeFormatPerformanceImpressions;
     this.mConfigurableCreativeFormatPerformanceSpend = instance.mConfigurableCreativeFormatPerformanceSpend;
+    this.mConfigurableNetNewReach = instance.mConfigurableNetNewReach;
+    this.mConfigurableNetNewReachFraction = instance.mConfigurableNetNewReachFraction;
+    this.mConfigurableNetNewReachReturning = instance.mConfigurableNetNewReachReturning;
     this.mConfigurablePlacementPtcConversions = instance.mConfigurablePlacementPtcConversions;
     this.mConfigurablePlacementPtcConverters = instance.mConfigurablePlacementPtcConverters;
     this.mConfigurablePlacementPtcReach = instance.mConfigurablePlacementPtcReach;
@@ -4641,6 +4695,7 @@ public class AdsInsights extends APINode {
     this.mMediaType = instance.mMediaType;
     this.mMmm = instance.mMmm;
     this.mMsaSellerName = instance.mMsaSellerName;
+    this.mNetNewReachPeriodStart = instance.mNetNewReachPeriodStart;
     this.mOverlapSegment = instance.mOverlapSegment;
     this.mPaCreatorIgHandle = instance.mPaCreatorIgHandle;
     this.mPlacePageId = instance.mPlacePageId;

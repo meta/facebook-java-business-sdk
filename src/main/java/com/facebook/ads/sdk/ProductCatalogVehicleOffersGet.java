@@ -40,23 +40,27 @@ import com.facebook.ads.sdk.APIException.MalformedResponseException;
  * pull request for this class.
  *
  */
-public class CreativeDiagnostics extends APINode {
-  @SerializedName("id")
-  private String mId = null;
+public class ProductCatalogVehicleOffersGet extends APINode {
+  @SerializedName("data")
+  private List<Object> mData = null;
+  @SerializedName("paging")
+  private Object mPaging = null;
+  @SerializedName("summary")
+  private Object mSummary = null;
   protected static Gson gson = null;
 
-  public CreativeDiagnostics() {
+  public ProductCatalogVehicleOffersGet() {
   }
 
   public String getId() {
-    return getFieldId().toString();
+    return null;
   }
-  public static CreativeDiagnostics loadJSON(String json, APIContext context, String header) {
-    CreativeDiagnostics creativeDiagnostics = getGson().fromJson(json, CreativeDiagnostics.class);
+  public static ProductCatalogVehicleOffersGet loadJSON(String json, APIContext context, String header) {
+    ProductCatalogVehicleOffersGet productCatalogVehicleOffersGet = getGson().fromJson(json, ProductCatalogVehicleOffersGet.class);
     if (context.isDebug()) {
       JsonParser parser = new JsonParser();
       JsonElement o1 = parser.parse(json);
-      JsonElement o2 = parser.parse(creativeDiagnostics.toString());
+      JsonElement o2 = parser.parse(productCatalogVehicleOffersGet.toString());
       if (o1.getAsJsonObject().get("__fb_trace_id__") != null) {
         o2.getAsJsonObject().add("__fb_trace_id__", o1.getAsJsonObject().get("__fb_trace_id__"));
       }
@@ -66,14 +70,14 @@ public class CreativeDiagnostics extends APINode {
         context.log("[Object]" + o2);
       }
     }
-    creativeDiagnostics.context = context;
-    creativeDiagnostics.rawValue = json;
-    creativeDiagnostics.header = header;
-    return creativeDiagnostics;
+    productCatalogVehicleOffersGet.context = context;
+    productCatalogVehicleOffersGet.rawValue = json;
+    productCatalogVehicleOffersGet.header = header;
+    return productCatalogVehicleOffersGet;
   }
 
-  public static APINodeList<CreativeDiagnostics> parseResponse(String json, APIContext context, APIRequest request, String header) throws MalformedResponseException {
-    APINodeList<CreativeDiagnostics> creativeDiagnosticss = new APINodeList<CreativeDiagnostics>(request, json, header);
+  public static APINodeList<ProductCatalogVehicleOffersGet> parseResponse(String json, APIContext context, APIRequest request, String header) throws MalformedResponseException {
+    APINodeList<ProductCatalogVehicleOffersGet> productCatalogVehicleOffersGets = new APINodeList<ProductCatalogVehicleOffersGet>(request, json, header);
     JsonArray arr;
     JsonObject obj;
     JsonParser parser = new JsonParser();
@@ -84,9 +88,9 @@ public class CreativeDiagnostics extends APINode {
         // First, check if it's a pure JSON Array
         arr = result.getAsJsonArray();
         for (int i = 0; i < arr.size(); i++) {
-          creativeDiagnosticss.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
+          productCatalogVehicleOffersGets.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
         };
-        return creativeDiagnosticss;
+        return productCatalogVehicleOffersGets;
       } else if (result.isJsonObject()) {
         obj = result.getAsJsonObject();
         if (obj.has("data")) {
@@ -96,20 +100,20 @@ public class CreativeDiagnostics extends APINode {
                 JsonObject cursors = paging.get("cursors").getAsJsonObject();
                 String before = cursors.has("before") ? cursors.get("before").getAsString() : null;
                 String after = cursors.has("after") ? cursors.get("after").getAsString() : null;
-                creativeDiagnosticss.setCursors(before, after);
+                productCatalogVehicleOffersGets.setCursors(before, after);
             }
             String previous = paging.has("previous") ? paging.get("previous").getAsString() : null;
             String next = paging.has("next") ? paging.get("next").getAsString() : null;
-            creativeDiagnosticss.setPaging(previous, next);
+            productCatalogVehicleOffersGets.setPaging(previous, next);
             if (context.hasAppSecret()) {
-              creativeDiagnosticss.setAppSecret(context.getAppSecretProof());
+              productCatalogVehicleOffersGets.setAppSecret(context.getAppSecretProof());
             }
           }
           if (obj.get("data").isJsonArray()) {
             // Second, check if it's a JSON array with "data"
             arr = obj.get("data").getAsJsonArray();
             for (int i = 0; i < arr.size(); i++) {
-              creativeDiagnosticss.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
+              productCatalogVehicleOffersGets.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
             };
           } else if (obj.get("data").isJsonObject()) {
             // Third, check if it's a JSON object with "data"
@@ -120,23 +124,23 @@ public class CreativeDiagnostics extends APINode {
                 isRedownload = true;
                 obj = obj.getAsJsonObject(s);
                 for (Map.Entry<String, JsonElement> entry : obj.entrySet()) {
-                  creativeDiagnosticss.add(loadJSON(entry.getValue().toString(), context, header));
+                  productCatalogVehicleOffersGets.add(loadJSON(entry.getValue().toString(), context, header));
                 }
                 break;
               }
             }
             if (!isRedownload) {
-              creativeDiagnosticss.add(loadJSON(obj.toString(), context, header));
+              productCatalogVehicleOffersGets.add(loadJSON(obj.toString(), context, header));
             }
           }
-          return creativeDiagnosticss;
+          return productCatalogVehicleOffersGets;
         } else if (obj.has("images")) {
           // Fourth, check if it's a map of image objects
           obj = obj.get("images").getAsJsonObject();
           for (Map.Entry<String, JsonElement> entry : obj.entrySet()) {
-              creativeDiagnosticss.add(loadJSON(entry.getValue().toString(), context, header));
+              productCatalogVehicleOffersGets.add(loadJSON(entry.getValue().toString(), context, header));
           }
-          return creativeDiagnosticss;
+          return productCatalogVehicleOffersGets;
         } else {
           // Fifth, check if it's an array of objects indexed by id
           boolean isIdIndexedArray = true;
@@ -153,20 +157,20 @@ public class CreativeDiagnostics extends APINode {
               value.getAsJsonObject().get("id") != null &&
               value.getAsJsonObject().get("id").getAsString().equals(key)
             ) {
-              creativeDiagnosticss.add(loadJSON(value.toString(), context, header));
+              productCatalogVehicleOffersGets.add(loadJSON(value.toString(), context, header));
             } else {
               isIdIndexedArray = false;
               break;
             }
           }
           if (isIdIndexedArray) {
-            return creativeDiagnosticss;
+            return productCatalogVehicleOffersGets;
           }
 
           // Sixth, check if it's pure JsonObject
-          creativeDiagnosticss.clear();
-          creativeDiagnosticss.add(loadJSON(json, context, header));
-          return creativeDiagnosticss;
+          productCatalogVehicleOffersGets.clear();
+          productCatalogVehicleOffersGets.add(loadJSON(json, context, header));
+          return productCatalogVehicleOffersGets;
         }
       }
     } catch (Exception e) {
@@ -193,125 +197,55 @@ public class CreativeDiagnostics extends APINode {
     return getGson().toJson(this);
   }
 
-  public APIRequestGenpost genpost() {
-    return new APIRequestGenpost(this.getId(), context);
+
+  public List<Object> getFieldData() {
+    return mData;
   }
 
-
-  public String getFieldId() {
-    return mId;
+  public ProductCatalogVehicleOffersGet setFieldData(List<Object> value) {
+    this.mData = value;
+    return this;
   }
 
-  public CreativeDiagnostics setFieldId(String value) {
-    this.mId = value;
+  public Object getFieldPaging() {
+    return mPaging;
+  }
+
+  public ProductCatalogVehicleOffersGet setFieldPaging(Object value) {
+    this.mPaging = value;
+    return this;
+  }
+
+  public Object getFieldSummary() {
+    return mSummary;
+  }
+
+  public ProductCatalogVehicleOffersGet setFieldSummary(Object value) {
+    this.mSummary = value;
     return this;
   }
 
 
 
-  public static class APIRequestGenpost extends APIRequest<CreativeDiagnosticsPost> {
+  public static enum EnumDisplayFormat {
+      @SerializedName("CAROUSEL_AD")
+      VALUE_CAROUSEL_AD("CAROUSEL_AD"),
+      @SerializedName("SHOPS_PDP")
+      VALUE_SHOPS_PDP("SHOPS_PDP"),
+      @SerializedName("SINGLE_AD")
+      VALUE_SINGLE_AD("SINGLE_AD"),
+      ;
 
-    CreativeDiagnosticsPost lastResponse = null;
-    @Override
-    public CreativeDiagnosticsPost getLastResponse() {
-      return lastResponse;
-    }
-    public static final String[] PARAMS = {
-    };
+      private String value;
 
-    public static final String[] FIELDS = {
-    };
-
-    @Override
-    public CreativeDiagnosticsPost parseResponse(String response, String header) throws APIException {
-      return CreativeDiagnosticsPost.parseResponse(response, getContext(), this, header).head();
-    }
-
-    @Override
-    public CreativeDiagnosticsPost execute() throws APIException {
-      return execute(new HashMap<String, Object>());
-    }
-
-    @Override
-    public CreativeDiagnosticsPost execute(Map<String, Object> extraParams) throws APIException {
-      ResponseWrapper rw = executeInternal(extraParams);
-      lastResponse = parseResponse(rw.getBody(), rw.getHeader());
-      return lastResponse;
-    }
-
-    public ListenableFuture<CreativeDiagnosticsPost> executeAsync() throws APIException {
-      return executeAsync(new HashMap<String, Object>());
-    };
-
-    public ListenableFuture<CreativeDiagnosticsPost> executeAsync(Map<String, Object> extraParams) throws APIException {
-      return Futures.transform(
-        executeAsyncInternal(extraParams),
-        new Function<ResponseWrapper, CreativeDiagnosticsPost>() {
-           public CreativeDiagnosticsPost apply(ResponseWrapper result) {
-             try {
-               return APIRequestGenpost.this.parseResponse(result.getBody(), result.getHeader());
-             } catch (Exception e) {
-               throw new RuntimeException(e);
-             }
-           }
-         },
-         MoreExecutors.directExecutor()
-      );
-    };
-
-    public APIRequestGenpost(String nodeId, APIContext context) {
-      super(context, nodeId, "/creative_diagnostics", "POST", Arrays.asList(PARAMS));
-    }
-
-    @Override
-    public APIRequestGenpost setParam(String param, Object value) {
-      setParamInternal(param, value);
-      return this;
-    }
-
-    @Override
-    public APIRequestGenpost setParams(Map<String, Object> params) {
-      setParamsInternal(params);
-      return this;
-    }
-
-
-    public APIRequestGenpost requestAllFields () {
-      return this.requestAllFields(true);
-    }
-
-    public APIRequestGenpost requestAllFields (boolean value) {
-      for (String field : FIELDS) {
-        this.requestField(field, value);
+      private EnumDisplayFormat(String value) {
+        this.value = value;
       }
-      return this;
-    }
 
-    @Override
-    public APIRequestGenpost requestFields (List<String> fields) {
-      return this.requestFields(fields, true);
-    }
-
-    @Override
-    public APIRequestGenpost requestFields (List<String> fields, boolean value) {
-      for (String field : fields) {
-        this.requestField(field, value);
+      @Override
+      public String toString() {
+        return value;
       }
-      return this;
-    }
-
-    @Override
-    public APIRequestGenpost requestField (String field) {
-      this.requestField(field, true);
-      return this;
-    }
-
-    @Override
-    public APIRequestGenpost requestField (String field, boolean value) {
-      this.requestFieldInternal(field, value);
-      return this;
-    }
-
   }
 
 
@@ -328,17 +262,19 @@ public class CreativeDiagnostics extends APINode {
     return gson;
   }
 
-  public CreativeDiagnostics copyFrom(CreativeDiagnostics instance) {
-    this.mId = instance.mId;
+  public ProductCatalogVehicleOffersGet copyFrom(ProductCatalogVehicleOffersGet instance) {
+    this.mData = instance.mData;
+    this.mPaging = instance.mPaging;
+    this.mSummary = instance.mSummary;
     this.context = instance.context;
     this.rawValue = instance.rawValue;
     return this;
   }
 
-  public static APIRequest.ResponseParser<CreativeDiagnostics> getParser() {
-    return new APIRequest.ResponseParser<CreativeDiagnostics>() {
-      public APINodeList<CreativeDiagnostics> parseResponse(String response, APIContext context, APIRequest<CreativeDiagnostics> request, String header) throws MalformedResponseException {
-        return CreativeDiagnostics.parseResponse(response, context, request, header);
+  public static APIRequest.ResponseParser<ProductCatalogVehicleOffersGet> getParser() {
+    return new APIRequest.ResponseParser<ProductCatalogVehicleOffersGet>() {
+      public APINodeList<ProductCatalogVehicleOffersGet> parseResponse(String response, APIContext context, APIRequest<ProductCatalogVehicleOffersGet> request, String header) throws MalformedResponseException {
+        return ProductCatalogVehicleOffersGet.parseResponse(response, context, request, header);
       }
     };
   }

@@ -40,23 +40,23 @@ import com.facebook.ads.sdk.APIException.MalformedResponseException;
  * pull request for this class.
  *
  */
-public class CreativeGenerations extends APINode {
+public class AdAccountTracking extends APINode {
   @SerializedName("id")
   private String mId = null;
   protected static Gson gson = null;
 
-  public CreativeGenerations() {
+  public AdAccountTracking() {
   }
 
   public String getId() {
     return getFieldId().toString();
   }
-  public static CreativeGenerations loadJSON(String json, APIContext context, String header) {
-    CreativeGenerations creativeGenerations = getGson().fromJson(json, CreativeGenerations.class);
+  public static AdAccountTracking loadJSON(String json, APIContext context, String header) {
+    AdAccountTracking adAccountTracking = getGson().fromJson(json, AdAccountTracking.class);
     if (context.isDebug()) {
       JsonParser parser = new JsonParser();
       JsonElement o1 = parser.parse(json);
-      JsonElement o2 = parser.parse(creativeGenerations.toString());
+      JsonElement o2 = parser.parse(adAccountTracking.toString());
       if (o1.getAsJsonObject().get("__fb_trace_id__") != null) {
         o2.getAsJsonObject().add("__fb_trace_id__", o1.getAsJsonObject().get("__fb_trace_id__"));
       }
@@ -66,14 +66,14 @@ public class CreativeGenerations extends APINode {
         context.log("[Object]" + o2);
       }
     }
-    creativeGenerations.context = context;
-    creativeGenerations.rawValue = json;
-    creativeGenerations.header = header;
-    return creativeGenerations;
+    adAccountTracking.context = context;
+    adAccountTracking.rawValue = json;
+    adAccountTracking.header = header;
+    return adAccountTracking;
   }
 
-  public static APINodeList<CreativeGenerations> parseResponse(String json, APIContext context, APIRequest request, String header) throws MalformedResponseException {
-    APINodeList<CreativeGenerations> creativeGenerationss = new APINodeList<CreativeGenerations>(request, json, header);
+  public static APINodeList<AdAccountTracking> parseResponse(String json, APIContext context, APIRequest request, String header) throws MalformedResponseException {
+    APINodeList<AdAccountTracking> adAccountTrackings = new APINodeList<AdAccountTracking>(request, json, header);
     JsonArray arr;
     JsonObject obj;
     JsonParser parser = new JsonParser();
@@ -84,9 +84,9 @@ public class CreativeGenerations extends APINode {
         // First, check if it's a pure JSON Array
         arr = result.getAsJsonArray();
         for (int i = 0; i < arr.size(); i++) {
-          creativeGenerationss.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
+          adAccountTrackings.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
         };
-        return creativeGenerationss;
+        return adAccountTrackings;
       } else if (result.isJsonObject()) {
         obj = result.getAsJsonObject();
         if (obj.has("data")) {
@@ -96,20 +96,20 @@ public class CreativeGenerations extends APINode {
                 JsonObject cursors = paging.get("cursors").getAsJsonObject();
                 String before = cursors.has("before") ? cursors.get("before").getAsString() : null;
                 String after = cursors.has("after") ? cursors.get("after").getAsString() : null;
-                creativeGenerationss.setCursors(before, after);
+                adAccountTrackings.setCursors(before, after);
             }
             String previous = paging.has("previous") ? paging.get("previous").getAsString() : null;
             String next = paging.has("next") ? paging.get("next").getAsString() : null;
-            creativeGenerationss.setPaging(previous, next);
+            adAccountTrackings.setPaging(previous, next);
             if (context.hasAppSecret()) {
-              creativeGenerationss.setAppSecret(context.getAppSecretProof());
+              adAccountTrackings.setAppSecret(context.getAppSecretProof());
             }
           }
           if (obj.get("data").isJsonArray()) {
             // Second, check if it's a JSON array with "data"
             arr = obj.get("data").getAsJsonArray();
             for (int i = 0; i < arr.size(); i++) {
-              creativeGenerationss.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
+              adAccountTrackings.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
             };
           } else if (obj.get("data").isJsonObject()) {
             // Third, check if it's a JSON object with "data"
@@ -120,23 +120,23 @@ public class CreativeGenerations extends APINode {
                 isRedownload = true;
                 obj = obj.getAsJsonObject(s);
                 for (Map.Entry<String, JsonElement> entry : obj.entrySet()) {
-                  creativeGenerationss.add(loadJSON(entry.getValue().toString(), context, header));
+                  adAccountTrackings.add(loadJSON(entry.getValue().toString(), context, header));
                 }
                 break;
               }
             }
             if (!isRedownload) {
-              creativeGenerationss.add(loadJSON(obj.toString(), context, header));
+              adAccountTrackings.add(loadJSON(obj.toString(), context, header));
             }
           }
-          return creativeGenerationss;
+          return adAccountTrackings;
         } else if (obj.has("images")) {
           // Fourth, check if it's a map of image objects
           obj = obj.get("images").getAsJsonObject();
           for (Map.Entry<String, JsonElement> entry : obj.entrySet()) {
-              creativeGenerationss.add(loadJSON(entry.getValue().toString(), context, header));
+              adAccountTrackings.add(loadJSON(entry.getValue().toString(), context, header));
           }
-          return creativeGenerationss;
+          return adAccountTrackings;
         } else {
           // Fifth, check if it's an array of objects indexed by id
           boolean isIdIndexedArray = true;
@@ -153,20 +153,20 @@ public class CreativeGenerations extends APINode {
               value.getAsJsonObject().get("id") != null &&
               value.getAsJsonObject().get("id").getAsString().equals(key)
             ) {
-              creativeGenerationss.add(loadJSON(value.toString(), context, header));
+              adAccountTrackings.add(loadJSON(value.toString(), context, header));
             } else {
               isIdIndexedArray = false;
               break;
             }
           }
           if (isIdIndexedArray) {
-            return creativeGenerationss;
+            return adAccountTrackings;
           }
 
           // Sixth, check if it's pure JsonObject
-          creativeGenerationss.clear();
-          creativeGenerationss.add(loadJSON(json, context, header));
-          return creativeGenerationss;
+          adAccountTrackings.clear();
+          adAccountTrackings.add(loadJSON(json, context, header));
+          return adAccountTrackings;
         }
       }
     } catch (Exception e) {
@@ -202,56 +202,56 @@ public class CreativeGenerations extends APINode {
     return mId;
   }
 
-  public CreativeGenerations setFieldId(String value) {
+  public AdAccountTracking setFieldId(String value) {
     this.mId = value;
     return this;
   }
 
 
 
-  public static class APIRequestGenget extends APIRequest<CreativeGenerationsGet> {
+  public static class APIRequestGenget extends APIRequest<AdAccountTrackingGet> {
 
-    APINodeList<CreativeGenerationsGet> lastResponse = null;
+    APINodeList<AdAccountTrackingGet> lastResponse = null;
     @Override
-    public APINodeList<CreativeGenerationsGet> getLastResponse() {
+    public APINodeList<AdAccountTrackingGet> getLastResponse() {
       return lastResponse;
     }
     public static final String[] PARAMS = {
-      "generation_request_id",
+      "after",
+      "before",
+      "fields",
+      "limit",
     };
 
     public static final String[] FIELDS = {
-      "applied_config",
-      "creative_strategies",
-      "generation_request_id",
     };
 
     @Override
-    public APINodeList<CreativeGenerationsGet> parseResponse(String response, String header) throws APIException {
-      return CreativeGenerationsGet.parseResponse(response, getContext(), this, header);
+    public APINodeList<AdAccountTrackingGet> parseResponse(String response, String header) throws APIException {
+      return AdAccountTrackingGet.parseResponse(response, getContext(), this, header);
     }
 
     @Override
-    public APINodeList<CreativeGenerationsGet> execute() throws APIException {
+    public APINodeList<AdAccountTrackingGet> execute() throws APIException {
       return execute(new HashMap<String, Object>());
     }
 
     @Override
-    public APINodeList<CreativeGenerationsGet> execute(Map<String, Object> extraParams) throws APIException {
+    public APINodeList<AdAccountTrackingGet> execute(Map<String, Object> extraParams) throws APIException {
       ResponseWrapper rw = executeInternal(extraParams);
       lastResponse = parseResponse(rw.getBody(),rw.getHeader());
       return lastResponse;
     }
 
-    public ListenableFuture<APINodeList<CreativeGenerationsGet>> executeAsync() throws APIException {
+    public ListenableFuture<APINodeList<AdAccountTrackingGet>> executeAsync() throws APIException {
       return executeAsync(new HashMap<String, Object>());
     };
 
-    public ListenableFuture<APINodeList<CreativeGenerationsGet>> executeAsync(Map<String, Object> extraParams) throws APIException {
+    public ListenableFuture<APINodeList<AdAccountTrackingGet>> executeAsync(Map<String, Object> extraParams) throws APIException {
       return Futures.transform(
         executeAsyncInternal(extraParams),
-        new Function<ResponseWrapper, APINodeList<CreativeGenerationsGet>>() {
-           public APINodeList<CreativeGenerationsGet> apply(ResponseWrapper result) {
+        new Function<ResponseWrapper, APINodeList<AdAccountTrackingGet>>() {
+           public APINodeList<AdAccountTrackingGet> apply(ResponseWrapper result) {
              try {
                return APIRequestGenget.this.parseResponse(result.getBody(), result.getHeader());
              } catch (Exception e) {
@@ -264,7 +264,7 @@ public class CreativeGenerations extends APINode {
     };
 
     public APIRequestGenget(String nodeId, APIContext context) {
-      super(context, nodeId, "/creative_generations", "GET", Arrays.asList(PARAMS));
+      super(context, nodeId, "/tracking", "GET", Arrays.asList(PARAMS));
     }
 
     @Override
@@ -280,8 +280,27 @@ public class CreativeGenerations extends APINode {
     }
 
 
-    public APIRequestGenget setGenerationRequestId (String generationRequestId) {
-      this.setParam("generation_request_id", generationRequestId);
+    public APIRequestGenget setAfter (String after) {
+      this.setParam("after", after);
+      return this;
+    }
+
+    public APIRequestGenget setBefore (String before) {
+      this.setParam("before", before);
+      return this;
+    }
+
+    public APIRequestGenget setFields (String fields) {
+      this.setParam("fields", fields);
+      return this;
+    }
+
+    public APIRequestGenget setLimit (Long limit) {
+      this.setParam("limit", limit);
+      return this;
+    }
+    public APIRequestGenget setLimit (String limit) {
+      this.setParam("limit", limit);
       return this;
     }
 
@@ -321,27 +340,6 @@ public class CreativeGenerations extends APINode {
       return this;
     }
 
-    public APIRequestGenget requestAppliedConfigField () {
-      return this.requestAppliedConfigField(true);
-    }
-    public APIRequestGenget requestAppliedConfigField (boolean value) {
-      this.requestField("applied_config", value);
-      return this;
-    }
-    public APIRequestGenget requestCreativeStrategiesField () {
-      return this.requestCreativeStrategiesField(true);
-    }
-    public APIRequestGenget requestCreativeStrategiesField (boolean value) {
-      this.requestField("creative_strategies", value);
-      return this;
-    }
-    public APIRequestGenget requestGenerationRequestIdField () {
-      return this.requestGenerationRequestIdField(true);
-    }
-    public APIRequestGenget requestGenerationRequestIdField (boolean value) {
-      this.requestField("generation_request_id", value);
-      return this;
-    }
   }
 
 
@@ -358,17 +356,17 @@ public class CreativeGenerations extends APINode {
     return gson;
   }
 
-  public CreativeGenerations copyFrom(CreativeGenerations instance) {
+  public AdAccountTracking copyFrom(AdAccountTracking instance) {
     this.mId = instance.mId;
     this.context = instance.context;
     this.rawValue = instance.rawValue;
     return this;
   }
 
-  public static APIRequest.ResponseParser<CreativeGenerations> getParser() {
-    return new APIRequest.ResponseParser<CreativeGenerations>() {
-      public APINodeList<CreativeGenerations> parseResponse(String response, APIContext context, APIRequest<CreativeGenerations> request, String header) throws MalformedResponseException {
-        return CreativeGenerations.parseResponse(response, context, request, header);
+  public static APIRequest.ResponseParser<AdAccountTracking> getParser() {
+    return new APIRequest.ResponseParser<AdAccountTracking>() {
+      public APINodeList<AdAccountTracking> parseResponse(String response, APIContext context, APIRequest<AdAccountTracking> request, String header) throws MalformedResponseException {
+        return AdAccountTracking.parseResponse(response, context, request, header);
       }
     };
   }

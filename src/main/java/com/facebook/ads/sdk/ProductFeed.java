@@ -6634,6 +6634,8 @@ public class ProductFeed extends APINode {
   public static enum EnumUseCase {
       @SerializedName("CREATOR_ASSET")
       VALUE_CREATOR_ASSET("CREATOR_ASSET"),
+      @SerializedName("OPEN_CATALOG_OFFERS")
+      VALUE_OPEN_CATALOG_OFFERS("OPEN_CATALOG_OFFERS"),
       @SerializedName("OPEN_CATALOG_UCP")
       VALUE_OPEN_CATALOG_UCP("OPEN_CATALOG_UCP"),
       ;

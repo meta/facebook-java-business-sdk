@@ -2728,11 +2728,11 @@ public class IGUser extends APINode {
 
   }
 
-  public static class APIRequestCreateBusinessMessagingFeatureStatus extends APIRequest<IGUser> {
+  public static class APIRequestCreateBusinessMessagingFeatureStatus extends APIRequest<APINode> {
 
-    IGUser lastResponse = null;
+    APINode lastResponse = null;
     @Override
-    public IGUser getLastResponse() {
+    public APINode getLastResponse() {
       return lastResponse;
     }
     public static final String[] PARAMS = {
@@ -2743,31 +2743,31 @@ public class IGUser extends APINode {
     };
 
     @Override
-    public IGUser parseResponse(String response, String header) throws APIException {
-      return IGUser.parseResponse(response, getContext(), this, header).head();
+    public APINode parseResponse(String response, String header) throws APIException {
+      return APINode.parseResponse(response, getContext(), this, header).head();
     }
 
     @Override
-    public IGUser execute() throws APIException {
+    public APINode execute() throws APIException {
       return execute(new HashMap<String, Object>());
     }
 
     @Override
-    public IGUser execute(Map<String, Object> extraParams) throws APIException {
+    public APINode execute(Map<String, Object> extraParams) throws APIException {
       ResponseWrapper rw = executeInternal(extraParams);
       lastResponse = parseResponse(rw.getBody(), rw.getHeader());
       return lastResponse;
     }
 
-    public ListenableFuture<IGUser> executeAsync() throws APIException {
+    public ListenableFuture<APINode> executeAsync() throws APIException {
       return executeAsync(new HashMap<String, Object>());
     };
 
-    public ListenableFuture<IGUser> executeAsync(Map<String, Object> extraParams) throws APIException {
+    public ListenableFuture<APINode> executeAsync(Map<String, Object> extraParams) throws APIException {
       return Futures.transform(
         executeAsyncInternal(extraParams),
-        new Function<ResponseWrapper, IGUser>() {
-           public IGUser apply(ResponseWrapper result) {
+        new Function<ResponseWrapper, APINode>() {
+           public APINode apply(ResponseWrapper result) {
              try {
                return APIRequestCreateBusinessMessagingFeatureStatus.this.parseResponse(result.getBody(), result.getHeader());
              } catch (Exception e) {
@@ -7641,6 +7641,7 @@ public class IGUser extends APINode {
     public static final String[] FIELDS = {
       "creation_timestamp",
       "custom_audience_ids",
+      "is_previously_messaged",
       "next_eligible_time",
       "next_eligible_time_for_paid_messaging",
       "notification_messages_frequency",
@@ -7756,6 +7757,13 @@ public class IGUser extends APINode {
     }
     public APIRequestGetNotificationMessageTokens requestCustomAudienceIdsField (boolean value) {
       this.requestField("custom_audience_ids", value);
+      return this;
+    }
+    public APIRequestGetNotificationMessageTokens requestIsPreviouslyMessagedField () {
+      return this.requestIsPreviouslyMessagedField(true);
+    }
+    public APIRequestGetNotificationMessageTokens requestIsPreviouslyMessagedField (boolean value) {
+      this.requestField("is_previously_messaged", value);
       return this;
     }
     public APIRequestGetNotificationMessageTokens requestNextEligibleTimeField () {

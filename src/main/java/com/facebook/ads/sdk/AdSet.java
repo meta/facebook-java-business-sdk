@@ -8497,6 +8497,12 @@ public class AdSet extends APINode {
       VALUE_26("26"),
       @SerializedName("27")
       VALUE_27("27"),
+      @SerializedName("28")
+      VALUE_28("28"),
+      @SerializedName("29")
+      VALUE_29("29"),
+      @SerializedName("30")
+      VALUE_30("30"),
       ;
 
       private String value;

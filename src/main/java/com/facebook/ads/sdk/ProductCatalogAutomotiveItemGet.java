@@ -71,6 +71,8 @@ public class ProductCatalogAutomotiveItemGet extends APINode {
   private List<EnumCapabilitiesRenderingCatalogManager> mCapabilitiesRenderingCatalogManager = null;
   @SerializedName("carfax_dealership_id")
   private String mCarfaxDealershipId = null;
+  @SerializedName("catalog_item_overrides")
+  private Object mCatalogItemOverrides = null;
   @SerializedName("channels_to_integrity_status")
   private Object mChannelsToIntegrityStatus = null;
   @SerializedName("comscore_market_codes")
@@ -181,6 +183,8 @@ public class ProductCatalogAutomotiveItemGet extends APINode {
   private String mOfferDisclaimerUrl = null;
   @SerializedName("offer_type")
   private EnumOfferType mOfferType = null;
+  @SerializedName("override_details")
+  private Object mOverrideDetails = null;
   @SerializedName("previous_currency")
   private String mPreviousCurrency = null;
   @SerializedName("previous_price")
@@ -534,6 +538,15 @@ public class ProductCatalogAutomotiveItemGet extends APINode {
 
   public ProductCatalogAutomotiveItemGet setFieldCarfaxDealershipId(String value) {
     this.mCarfaxDealershipId = value;
+    return this;
+  }
+
+  public Object getFieldCatalogItemOverrides() {
+    return mCatalogItemOverrides;
+  }
+
+  public ProductCatalogAutomotiveItemGet setFieldCatalogItemOverrides(Object value) {
+    this.mCatalogItemOverrides = value;
     return this;
   }
 
@@ -1029,6 +1042,15 @@ public class ProductCatalogAutomotiveItemGet extends APINode {
 
   public ProductCatalogAutomotiveItemGet setFieldOfferType(EnumOfferType value) {
     this.mOfferType = value;
+    return this;
+  }
+
+  public Object getFieldOverrideDetails() {
+    return mOverrideDetails;
+  }
+
+  public ProductCatalogAutomotiveItemGet setFieldOverrideDetails(Object value) {
+    this.mOverrideDetails = value;
     return this;
   }
 
@@ -1965,6 +1987,7 @@ public class ProductCatalogAutomotiveItemGet extends APINode {
     this.mCapabilitiesDisabledByUser = instance.mCapabilitiesDisabledByUser;
     this.mCapabilitiesRenderingCatalogManager = instance.mCapabilitiesRenderingCatalogManager;
     this.mCarfaxDealershipId = instance.mCarfaxDealershipId;
+    this.mCatalogItemOverrides = instance.mCatalogItemOverrides;
     this.mChannelsToIntegrityStatus = instance.mChannelsToIntegrityStatus;
     this.mComscoreMarketCodes = instance.mComscoreMarketCodes;
     this.mCondition = instance.mCondition;
@@ -2020,6 +2043,7 @@ public class ProductCatalogAutomotiveItemGet extends APINode {
     this.mOfferDisclaimer = instance.mOfferDisclaimer;
     this.mOfferDisclaimerUrl = instance.mOfferDisclaimerUrl;
     this.mOfferType = instance.mOfferType;
+    this.mOverrideDetails = instance.mOverrideDetails;
     this.mPreviousCurrency = instance.mPreviousCurrency;
     this.mPreviousPrice = instance.mPreviousPrice;
     this.mPrice = instance.mPrice;

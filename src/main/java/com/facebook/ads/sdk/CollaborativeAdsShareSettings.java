@@ -41,6 +41,8 @@ import com.facebook.ads.sdk.APIException.MalformedResponseException;
  *
  */
 public class CollaborativeAdsShareSettings extends APINode {
+  @SerializedName("additional_utm_params")
+  private List<Map<String, String>> mAdditionalUtmParams = null;
   @SerializedName("agency_business")
   private Business mAgencyBusiness = null;
   @SerializedName("id")
@@ -267,6 +269,10 @@ public class CollaborativeAdsShareSettings extends APINode {
   }
 
 
+  public List<Map<String, String>> getFieldAdditionalUtmParams() {
+    return mAdditionalUtmParams;
+  }
+
   public Business getFieldAgencyBusiness() {
     if (mAgencyBusiness != null) {
       mAgencyBusiness.context = getContext();
@@ -307,6 +313,7 @@ public class CollaborativeAdsShareSettings extends APINode {
     };
 
     public static final String[] FIELDS = {
+      "additional_utm_params",
       "agency_business",
       "id",
       "product_catalog_proxy_id",
@@ -405,6 +412,13 @@ public class CollaborativeAdsShareSettings extends APINode {
       return this;
     }
 
+    public APIRequestGet requestAdditionalUtmParamsField () {
+      return this.requestAdditionalUtmParamsField(true);
+    }
+    public APIRequestGet requestAdditionalUtmParamsField (boolean value) {
+      this.requestField("additional_utm_params", value);
+      return this;
+    }
     public APIRequestGet requestAgencyBusinessField () {
       return this.requestAgencyBusinessField(true);
     }
@@ -464,6 +478,7 @@ public class CollaborativeAdsShareSettings extends APINode {
   }
 
   public CollaborativeAdsShareSettings copyFrom(CollaborativeAdsShareSettings instance) {
+    this.mAdditionalUtmParams = instance.mAdditionalUtmParams;
     this.mAgencyBusiness = instance.mAgencyBusiness;
     this.mId = instance.mId;
     this.mProductCatalogProxyId = instance.mProductCatalogProxyId;

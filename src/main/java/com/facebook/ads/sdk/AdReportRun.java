@@ -452,6 +452,9 @@ public class AdReportRun extends APINode {
       "configurable_creative_format_performance_converters",
       "configurable_creative_format_performance_impressions",
       "configurable_creative_format_performance_spend",
+      "configurable_net_new_reach",
+      "configurable_net_new_reach_fraction",
+      "configurable_net_new_reach_returning",
       "configurable_placement_ptc_conversions",
       "configurable_placement_ptc_converters",
       "configurable_placement_ptc_reach",
@@ -1085,6 +1088,27 @@ public class AdReportRun extends APINode {
     }
     public APIRequestGetInsights requestConfigurableCreativeFormatPerformanceSpendField (boolean value) {
       this.requestField("configurable_creative_format_performance_spend", value);
+      return this;
+    }
+    public APIRequestGetInsights requestConfigurableNetNewReachField () {
+      return this.requestConfigurableNetNewReachField(true);
+    }
+    public APIRequestGetInsights requestConfigurableNetNewReachField (boolean value) {
+      this.requestField("configurable_net_new_reach", value);
+      return this;
+    }
+    public APIRequestGetInsights requestConfigurableNetNewReachFractionField () {
+      return this.requestConfigurableNetNewReachFractionField(true);
+    }
+    public APIRequestGetInsights requestConfigurableNetNewReachFractionField (boolean value) {
+      this.requestField("configurable_net_new_reach_fraction", value);
+      return this;
+    }
+    public APIRequestGetInsights requestConfigurableNetNewReachReturningField () {
+      return this.requestConfigurableNetNewReachReturningField(true);
+    }
+    public APIRequestGetInsights requestConfigurableNetNewReachReturningField (boolean value) {
+      this.requestField("configurable_net_new_reach_returning", value);
       return this;
     }
     public APIRequestGetInsights requestConfigurablePlacementPtcConversionsField () {
@@ -2914,6 +2938,8 @@ public class AdReportRun extends APINode {
       VALUE_MMM("mmm"),
       @SerializedName("msa_seller_name")
       VALUE_MSA_SELLER_NAME("msa_seller_name"),
+      @SerializedName("net_new_reach_period_start")
+      VALUE_NET_NEW_REACH_PERIOD_START("net_new_reach_period_start"),
       @SerializedName("overlap_segment")
       VALUE_OVERLAP_SEGMENT("overlap_segment"),
       @SerializedName("pa_creator_ig_handle")

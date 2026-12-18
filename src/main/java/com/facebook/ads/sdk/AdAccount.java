@@ -14865,11 +14865,11 @@ public class AdAccount extends APINode {
     }
   }
 
-  public static class APIRequestCreateAgency extends APIRequest<AdAccount> {
+  public static class APIRequestCreateAgency extends APIRequest<Business> {
 
-    AdAccount lastResponse = null;
+    Business lastResponse = null;
     @Override
-    public AdAccount getLastResponse() {
+    public Business getLastResponse() {
       return lastResponse;
     }
     public static final String[] PARAMS = {
@@ -14881,31 +14881,31 @@ public class AdAccount extends APINode {
     };
 
     @Override
-    public AdAccount parseResponse(String response, String header) throws APIException {
-      return AdAccount.parseResponse(response, getContext(), this, header).head();
+    public Business parseResponse(String response, String header) throws APIException {
+      return Business.parseResponse(response, getContext(), this, header).head();
     }
 
     @Override
-    public AdAccount execute() throws APIException {
+    public Business execute() throws APIException {
       return execute(new HashMap<String, Object>());
     }
 
     @Override
-    public AdAccount execute(Map<String, Object> extraParams) throws APIException {
+    public Business execute(Map<String, Object> extraParams) throws APIException {
       ResponseWrapper rw = executeInternal(extraParams);
       lastResponse = parseResponse(rw.getBody(), rw.getHeader());
       return lastResponse;
     }
 
-    public ListenableFuture<AdAccount> executeAsync() throws APIException {
+    public ListenableFuture<Business> executeAsync() throws APIException {
       return executeAsync(new HashMap<String, Object>());
     };
 
-    public ListenableFuture<AdAccount> executeAsync(Map<String, Object> extraParams) throws APIException {
+    public ListenableFuture<Business> executeAsync(Map<String, Object> extraParams) throws APIException {
       return Futures.transform(
         executeAsyncInternal(extraParams),
-        new Function<ResponseWrapper, AdAccount>() {
-           public AdAccount apply(ResponseWrapper result) {
+        new Function<ResponseWrapper, Business>() {
+           public Business apply(ResponseWrapper result) {
              try {
                return APIRequestCreateAgency.this.parseResponse(result.getBody(), result.getHeader());
              } catch (Exception e) {
@@ -14939,7 +14939,7 @@ public class AdAccount extends APINode {
       return this;
     }
 
-    public APIRequestCreateAgency setPermittedTasks (List<AdAccount.EnumPermittedTasks> permittedTasks) {
+    public APIRequestCreateAgency setPermittedTasks (List<Business.EnumPermittedTasks> permittedTasks) {
       this.setParam("permitted_tasks", permittedTasks);
       return this;
     }
@@ -34441,31 +34441,6 @@ public class AdAccount extends APINode {
       }
   }
 
-  public static enum EnumPermittedTasks {
-      @SerializedName("AA_ANALYZE")
-      VALUE_AA_ANALYZE("AA_ANALYZE"),
-      @SerializedName("ADVERTISE")
-      VALUE_ADVERTISE("ADVERTISE"),
-      @SerializedName("ANALYZE")
-      VALUE_ANALYZE("ANALYZE"),
-      @SerializedName("DRAFT")
-      VALUE_DRAFT("DRAFT"),
-      @SerializedName("MANAGE")
-      VALUE_MANAGE("MANAGE"),
-      ;
-
-      private String value;
-
-      private EnumPermittedTasks(String value) {
-        this.value = value;
-      }
-
-      @Override
-      public String toString() {
-        return value;
-      }
-  }
-
   public static enum EnumTasks {
       @SerializedName("AA_ANALYZE")
       VALUE_AA_ANALYZE("AA_ANALYZE"),
@@ -35111,6 +35086,12 @@ public class AdAccount extends APINode {
       VALUE_26("26"),
       @SerializedName("27")
       VALUE_27("27"),
+      @SerializedName("28")
+      VALUE_28("28"),
+      @SerializedName("29")
+      VALUE_29("29"),
+      @SerializedName("30")
+      VALUE_30("30"),
       ;
 
       private String value;

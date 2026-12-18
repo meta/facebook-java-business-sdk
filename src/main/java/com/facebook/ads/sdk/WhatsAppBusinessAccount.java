@@ -93,6 +93,8 @@ public class WhatsAppBusinessAccount extends APINode {
   private String mPurchaseOrderNumber = null;
   @SerializedName("service_pricing_policy")
   private String mServicePricingPolicy = null;
+  @SerializedName("service_pricing_policy_info")
+  private Object mServicePricingPolicyInfo = null;
   @SerializedName("status")
   private String mStatus = null;
   @SerializedName("template_auto_archival_enabled")
@@ -338,10 +340,6 @@ public class WhatsAppBusinessAccount extends APINode {
 
   public APIRequestGetCallAnalytics getCallAnalytics() {
     return new APIRequestGetCallAnalytics(this.getPrefixedId().toString(), context);
-  }
-
-  public APIRequestGetConversationAnalytics getConversationAnalytics() {
-    return new APIRequestGetConversationAnalytics(this.getPrefixedId().toString(), context);
   }
 
   public APIRequestGetDataset getDataset() {
@@ -617,6 +615,10 @@ public class WhatsAppBusinessAccount extends APINode {
 
   public String getFieldServicePricingPolicy() {
     return mServicePricingPolicy;
+  }
+
+  public Object getFieldServicePricingPolicyInfo() {
+    return mServicePricingPolicyInfo;
   }
 
   public String getFieldStatus() {
@@ -1538,211 +1540,6 @@ public class WhatsAppBusinessAccount extends APINode {
 
     @Override
     public APIRequestGetCallAnalytics requestField (String field, boolean value) {
-      this.requestFieldInternal(field, value);
-      return this;
-    }
-
-  }
-
-  public static class APIRequestGetConversationAnalytics extends APIRequest<APINode> {
-
-    APINodeList<APINode> lastResponse = null;
-    @Override
-    public APINodeList<APINode> getLastResponse() {
-      return lastResponse;
-    }
-    public static final String[] PARAMS = {
-      "conversation_categories",
-      "conversation_directions",
-      "conversation_types",
-      "country_codes",
-      "dimensions",
-      "end",
-      "granularity",
-      "metric_types",
-      "phone_numbers",
-      "start",
-    };
-
-    public static final String[] FIELDS = {
-    };
-
-    @Override
-    public APINodeList<APINode> parseResponse(String response, String header) throws APIException {
-      return APINode.parseResponse(response, getContext(), this, header);
-    }
-
-    @Override
-    public APINodeList<APINode> execute() throws APIException {
-      return execute(new HashMap<String, Object>());
-    }
-
-    @Override
-    public APINodeList<APINode> execute(Map<String, Object> extraParams) throws APIException {
-      ResponseWrapper rw = executeInternal(extraParams);
-      lastResponse = parseResponse(rw.getBody(),rw.getHeader());
-      return lastResponse;
-    }
-
-    public ListenableFuture<APINodeList<APINode>> executeAsync() throws APIException {
-      return executeAsync(new HashMap<String, Object>());
-    };
-
-    public ListenableFuture<APINodeList<APINode>> executeAsync(Map<String, Object> extraParams) throws APIException {
-      return Futures.transform(
-        executeAsyncInternal(extraParams),
-        new Function<ResponseWrapper, APINodeList<APINode>>() {
-           public APINodeList<APINode> apply(ResponseWrapper result) {
-             try {
-               return APIRequestGetConversationAnalytics.this.parseResponse(result.getBody(), result.getHeader());
-             } catch (Exception e) {
-               throw new RuntimeException(e);
-             }
-           }
-         },
-         MoreExecutors.directExecutor()
-      );
-    };
-
-    public APIRequestGetConversationAnalytics(String nodeId, APIContext context) {
-      super(context, nodeId, "/conversation_analytics", "GET", Arrays.asList(PARAMS));
-    }
-
-    @Override
-    public APIRequestGetConversationAnalytics setParam(String param, Object value) {
-      setParamInternal(param, value);
-      return this;
-    }
-
-    @Override
-    public APIRequestGetConversationAnalytics setParams(Map<String, Object> params) {
-      setParamsInternal(params);
-      return this;
-    }
-
-
-    public APIRequestGetConversationAnalytics setConversationCategories (List<EnumConversationCategories> conversationCategories) {
-      this.setParam("conversation_categories", conversationCategories);
-      return this;
-    }
-    public APIRequestGetConversationAnalytics setConversationCategories (String conversationCategories) {
-      this.setParam("conversation_categories", conversationCategories);
-      return this;
-    }
-
-    public APIRequestGetConversationAnalytics setConversationDirections (List<EnumConversationDirections> conversationDirections) {
-      this.setParam("conversation_directions", conversationDirections);
-      return this;
-    }
-    public APIRequestGetConversationAnalytics setConversationDirections (String conversationDirections) {
-      this.setParam("conversation_directions", conversationDirections);
-      return this;
-    }
-
-    public APIRequestGetConversationAnalytics setConversationTypes (List<EnumConversationTypes> conversationTypes) {
-      this.setParam("conversation_types", conversationTypes);
-      return this;
-    }
-    public APIRequestGetConversationAnalytics setConversationTypes (String conversationTypes) {
-      this.setParam("conversation_types", conversationTypes);
-      return this;
-    }
-
-    public APIRequestGetConversationAnalytics setCountryCodes (List<String> countryCodes) {
-      this.setParam("country_codes", countryCodes);
-      return this;
-    }
-    public APIRequestGetConversationAnalytics setCountryCodes (String countryCodes) {
-      this.setParam("country_codes", countryCodes);
-      return this;
-    }
-
-    public APIRequestGetConversationAnalytics setDimensions (List<EnumDimensions> dimensions) {
-      this.setParam("dimensions", dimensions);
-      return this;
-    }
-    public APIRequestGetConversationAnalytics setDimensions (String dimensions) {
-      this.setParam("dimensions", dimensions);
-      return this;
-    }
-
-    public APIRequestGetConversationAnalytics setEnd (Long end) {
-      this.setParam("end", end);
-      return this;
-    }
-    public APIRequestGetConversationAnalytics setEnd (String end) {
-      this.setParam("end", end);
-      return this;
-    }
-
-    public APIRequestGetConversationAnalytics setGranularity (EnumGranularity granularity) {
-      this.setParam("granularity", granularity);
-      return this;
-    }
-    public APIRequestGetConversationAnalytics setGranularity (String granularity) {
-      this.setParam("granularity", granularity);
-      return this;
-    }
-
-    public APIRequestGetConversationAnalytics setMetricTypes (List<EnumMetricTypes> metricTypes) {
-      this.setParam("metric_types", metricTypes);
-      return this;
-    }
-    public APIRequestGetConversationAnalytics setMetricTypes (String metricTypes) {
-      this.setParam("metric_types", metricTypes);
-      return this;
-    }
-
-    public APIRequestGetConversationAnalytics setPhoneNumbers (List<String> phoneNumbers) {
-      this.setParam("phone_numbers", phoneNumbers);
-      return this;
-    }
-    public APIRequestGetConversationAnalytics setPhoneNumbers (String phoneNumbers) {
-      this.setParam("phone_numbers", phoneNumbers);
-      return this;
-    }
-
-    public APIRequestGetConversationAnalytics setStart (Long start) {
-      this.setParam("start", start);
-      return this;
-    }
-    public APIRequestGetConversationAnalytics setStart (String start) {
-      this.setParam("start", start);
-      return this;
-    }
-
-    public APIRequestGetConversationAnalytics requestAllFields () {
-      return this.requestAllFields(true);
-    }
-
-    public APIRequestGetConversationAnalytics requestAllFields (boolean value) {
-      for (String field : FIELDS) {
-        this.requestField(field, value);
-      }
-      return this;
-    }
-
-    @Override
-    public APIRequestGetConversationAnalytics requestFields (List<String> fields) {
-      return this.requestFields(fields, true);
-    }
-
-    @Override
-    public APIRequestGetConversationAnalytics requestFields (List<String> fields, boolean value) {
-      for (String field : fields) {
-        this.requestField(field, value);
-      }
-      return this;
-    }
-
-    @Override
-    public APIRequestGetConversationAnalytics requestField (String field) {
-      this.requestField(field, true);
-      return this;
-    }
-
-    @Override
-    public APIRequestGetConversationAnalytics requestField (String field, boolean value) {
       this.requestFieldInternal(field, value);
       return this;
     }
@@ -7127,6 +6924,7 @@ public class WhatsAppBusinessAccount extends APINode {
       "primary_funding_id",
       "purchase_order_number",
       "service_pricing_policy",
+      "service_pricing_policy_info",
       "status",
       "template_auto_archival_enabled",
       "timezone_id",
@@ -7404,6 +7202,13 @@ public class WhatsAppBusinessAccount extends APINode {
     }
     public APIRequestGet requestServicePricingPolicyField (boolean value) {
       this.requestField("service_pricing_policy", value);
+      return this;
+    }
+    public APIRequestGet requestServicePricingPolicyInfoField () {
+      return this.requestServicePricingPolicyInfoField(true);
+    }
+    public APIRequestGet requestServicePricingPolicyInfoField (boolean value) {
+      this.requestField("service_pricing_policy_info", value);
       return this;
     }
     public APIRequestGet requestStatusField () {
@@ -7980,77 +7785,6 @@ public class WhatsAppBusinessAccount extends APINode {
       }
   }
 
-  public static enum EnumConversationCategories {
-      @SerializedName("AUTHENTICATION")
-      VALUE_AUTHENTICATION("AUTHENTICATION"),
-      @SerializedName("AUTHENTICATION_INTERNATIONAL")
-      VALUE_AUTHENTICATION_INTERNATIONAL("AUTHENTICATION_INTERNATIONAL"),
-      @SerializedName("MARKETING")
-      VALUE_MARKETING("MARKETING"),
-      @SerializedName("MARKETING_LITE")
-      VALUE_MARKETING_LITE("MARKETING_LITE"),
-      @SerializedName("SERVICE")
-      VALUE_SERVICE("SERVICE"),
-      @SerializedName("UTILITY")
-      VALUE_UTILITY("UTILITY"),
-      ;
-
-      private String value;
-
-      private EnumConversationCategories(String value) {
-        this.value = value;
-      }
-
-      @Override
-      public String toString() {
-        return value;
-      }
-  }
-
-  public static enum EnumConversationDirections {
-      @SerializedName("BUSINESS_INITIATED")
-      VALUE_BUSINESS_INITIATED("BUSINESS_INITIATED"),
-      @SerializedName("UNKNOWN")
-      VALUE_UNKNOWN("UNKNOWN"),
-      @SerializedName("USER_INITIATED")
-      VALUE_USER_INITIATED("USER_INITIATED"),
-      ;
-
-      private String value;
-
-      private EnumConversationDirections(String value) {
-        this.value = value;
-      }
-
-      @Override
-      public String toString() {
-        return value;
-      }
-  }
-
-  public static enum EnumConversationTypes {
-      @SerializedName("FREE_ENTRY_POINT")
-      VALUE_FREE_ENTRY_POINT("FREE_ENTRY_POINT"),
-      @SerializedName("FREE_TIER")
-      VALUE_FREE_TIER("FREE_TIER"),
-      @SerializedName("REGULAR")
-      VALUE_REGULAR("REGULAR"),
-      @SerializedName("UNKNOWN")
-      VALUE_UNKNOWN("UNKNOWN"),
-      ;
-
-      private String value;
-
-      private EnumConversationTypes(String value) {
-        this.value = value;
-      }
-
-      @Override
-      public String toString() {
-        return value;
-      }
-  }
-
   public static enum EnumCategories {
       @SerializedName("APPOINTMENT_BOOKING")
       VALUE_APPOINTMENT_BOOKING("APPOINTMENT_BOOKING"),
@@ -8302,6 +8036,7 @@ public class WhatsAppBusinessAccount extends APINode {
     this.mPrimaryFundingId = instance.mPrimaryFundingId;
     this.mPurchaseOrderNumber = instance.mPurchaseOrderNumber;
     this.mServicePricingPolicy = instance.mServicePricingPolicy;
+    this.mServicePricingPolicyInfo = instance.mServicePricingPolicyInfo;
     this.mStatus = instance.mStatus;
     this.mTemplateAutoArchivalEnabled = instance.mTemplateAutoArchivalEnabled;
     this.mTimezoneId = instance.mTimezoneId;

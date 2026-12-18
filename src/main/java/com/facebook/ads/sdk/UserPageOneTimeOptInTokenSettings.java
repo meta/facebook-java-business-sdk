@@ -45,6 +45,8 @@ public class UserPageOneTimeOptInTokenSettings extends APINode {
   private Long mCreationTimestamp = null;
   @SerializedName("custom_audience_ids")
   private List<String> mCustomAudienceIds = null;
+  @SerializedName("is_previously_messaged")
+  private Boolean mIsPreviouslyMessaged = null;
   @SerializedName("next_eligible_time")
   private Long mNextEligibleTime = null;
   @SerializedName("next_eligible_time_for_paid_messaging")
@@ -289,6 +291,10 @@ public class UserPageOneTimeOptInTokenSettings extends APINode {
     return mCustomAudienceIds;
   }
 
+  public Boolean getFieldIsPreviouslyMessaged() {
+    return mIsPreviouslyMessaged;
+  }
+
   public Long getFieldNextEligibleTime() {
     return mNextEligibleTime;
   }
@@ -348,6 +354,7 @@ public class UserPageOneTimeOptInTokenSettings extends APINode {
     public static final String[] FIELDS = {
       "creation_timestamp",
       "custom_audience_ids",
+      "is_previously_messaged",
       "next_eligible_time",
       "next_eligible_time_for_paid_messaging",
       "notification_messages_frequency",
@@ -463,6 +470,13 @@ public class UserPageOneTimeOptInTokenSettings extends APINode {
     }
     public APIRequestGet requestCustomAudienceIdsField (boolean value) {
       this.requestField("custom_audience_ids", value);
+      return this;
+    }
+    public APIRequestGet requestIsPreviouslyMessagedField () {
+      return this.requestIsPreviouslyMessagedField(true);
+    }
+    public APIRequestGet requestIsPreviouslyMessagedField (boolean value) {
+      this.requestField("is_previously_messaged", value);
       return this;
     }
     public APIRequestGet requestNextEligibleTimeField () {
@@ -584,6 +598,7 @@ public class UserPageOneTimeOptInTokenSettings extends APINode {
   public UserPageOneTimeOptInTokenSettings copyFrom(UserPageOneTimeOptInTokenSettings instance) {
     this.mCreationTimestamp = instance.mCreationTimestamp;
     this.mCustomAudienceIds = instance.mCustomAudienceIds;
+    this.mIsPreviouslyMessaged = instance.mIsPreviouslyMessaged;
     this.mNextEligibleTime = instance.mNextEligibleTime;
     this.mNextEligibleTimeForPaidMessaging = instance.mNextEligibleTimeForPaidMessaging;
     this.mNotificationMessagesFrequency = instance.mNotificationMessagesFrequency;

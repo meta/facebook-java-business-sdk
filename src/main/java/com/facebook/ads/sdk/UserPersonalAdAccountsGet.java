@@ -40,27 +40,25 @@ import com.facebook.ads.sdk.APIException.MalformedResponseException;
  * pull request for this class.
  *
  */
-public class CreativeDiagnosticsPost extends APINode {
-  @SerializedName("applied_config")
-  private Object mAppliedConfig = null;
-  @SerializedName("creative_strategies")
-  private List<Object> mCreativeStrategies = null;
-  @SerializedName("generation_request_id")
-  private String mGenerationRequestId = null;
+public class UserPersonalAdAccountsGet extends APINode {
+  @SerializedName("data")
+  private List<Object> mData = null;
+  @SerializedName("paging")
+  private Object mPaging = null;
   protected static Gson gson = null;
 
-  public CreativeDiagnosticsPost() {
+  public UserPersonalAdAccountsGet() {
   }
 
   public String getId() {
     return null;
   }
-  public static CreativeDiagnosticsPost loadJSON(String json, APIContext context, String header) {
-    CreativeDiagnosticsPost creativeDiagnosticsPost = getGson().fromJson(json, CreativeDiagnosticsPost.class);
+  public static UserPersonalAdAccountsGet loadJSON(String json, APIContext context, String header) {
+    UserPersonalAdAccountsGet userPersonalAdAccountsGet = getGson().fromJson(json, UserPersonalAdAccountsGet.class);
     if (context.isDebug()) {
       JsonParser parser = new JsonParser();
       JsonElement o1 = parser.parse(json);
-      JsonElement o2 = parser.parse(creativeDiagnosticsPost.toString());
+      JsonElement o2 = parser.parse(userPersonalAdAccountsGet.toString());
       if (o1.getAsJsonObject().get("__fb_trace_id__") != null) {
         o2.getAsJsonObject().add("__fb_trace_id__", o1.getAsJsonObject().get("__fb_trace_id__"));
       }
@@ -70,14 +68,14 @@ public class CreativeDiagnosticsPost extends APINode {
         context.log("[Object]" + o2);
       }
     }
-    creativeDiagnosticsPost.context = context;
-    creativeDiagnosticsPost.rawValue = json;
-    creativeDiagnosticsPost.header = header;
-    return creativeDiagnosticsPost;
+    userPersonalAdAccountsGet.context = context;
+    userPersonalAdAccountsGet.rawValue = json;
+    userPersonalAdAccountsGet.header = header;
+    return userPersonalAdAccountsGet;
   }
 
-  public static APINodeList<CreativeDiagnosticsPost> parseResponse(String json, APIContext context, APIRequest request, String header) throws MalformedResponseException {
-    APINodeList<CreativeDiagnosticsPost> creativeDiagnosticsPosts = new APINodeList<CreativeDiagnosticsPost>(request, json, header);
+  public static APINodeList<UserPersonalAdAccountsGet> parseResponse(String json, APIContext context, APIRequest request, String header) throws MalformedResponseException {
+    APINodeList<UserPersonalAdAccountsGet> userPersonalAdAccountsGets = new APINodeList<UserPersonalAdAccountsGet>(request, json, header);
     JsonArray arr;
     JsonObject obj;
     JsonParser parser = new JsonParser();
@@ -88,9 +86,9 @@ public class CreativeDiagnosticsPost extends APINode {
         // First, check if it's a pure JSON Array
         arr = result.getAsJsonArray();
         for (int i = 0; i < arr.size(); i++) {
-          creativeDiagnosticsPosts.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
+          userPersonalAdAccountsGets.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
         };
-        return creativeDiagnosticsPosts;
+        return userPersonalAdAccountsGets;
       } else if (result.isJsonObject()) {
         obj = result.getAsJsonObject();
         if (obj.has("data")) {
@@ -100,20 +98,20 @@ public class CreativeDiagnosticsPost extends APINode {
                 JsonObject cursors = paging.get("cursors").getAsJsonObject();
                 String before = cursors.has("before") ? cursors.get("before").getAsString() : null;
                 String after = cursors.has("after") ? cursors.get("after").getAsString() : null;
-                creativeDiagnosticsPosts.setCursors(before, after);
+                userPersonalAdAccountsGets.setCursors(before, after);
             }
             String previous = paging.has("previous") ? paging.get("previous").getAsString() : null;
             String next = paging.has("next") ? paging.get("next").getAsString() : null;
-            creativeDiagnosticsPosts.setPaging(previous, next);
+            userPersonalAdAccountsGets.setPaging(previous, next);
             if (context.hasAppSecret()) {
-              creativeDiagnosticsPosts.setAppSecret(context.getAppSecretProof());
+              userPersonalAdAccountsGets.setAppSecret(context.getAppSecretProof());
             }
           }
           if (obj.get("data").isJsonArray()) {
             // Second, check if it's a JSON array with "data"
             arr = obj.get("data").getAsJsonArray();
             for (int i = 0; i < arr.size(); i++) {
-              creativeDiagnosticsPosts.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
+              userPersonalAdAccountsGets.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
             };
           } else if (obj.get("data").isJsonObject()) {
             // Third, check if it's a JSON object with "data"
@@ -124,23 +122,23 @@ public class CreativeDiagnosticsPost extends APINode {
                 isRedownload = true;
                 obj = obj.getAsJsonObject(s);
                 for (Map.Entry<String, JsonElement> entry : obj.entrySet()) {
-                  creativeDiagnosticsPosts.add(loadJSON(entry.getValue().toString(), context, header));
+                  userPersonalAdAccountsGets.add(loadJSON(entry.getValue().toString(), context, header));
                 }
                 break;
               }
             }
             if (!isRedownload) {
-              creativeDiagnosticsPosts.add(loadJSON(obj.toString(), context, header));
+              userPersonalAdAccountsGets.add(loadJSON(obj.toString(), context, header));
             }
           }
-          return creativeDiagnosticsPosts;
+          return userPersonalAdAccountsGets;
         } else if (obj.has("images")) {
           // Fourth, check if it's a map of image objects
           obj = obj.get("images").getAsJsonObject();
           for (Map.Entry<String, JsonElement> entry : obj.entrySet()) {
-              creativeDiagnosticsPosts.add(loadJSON(entry.getValue().toString(), context, header));
+              userPersonalAdAccountsGets.add(loadJSON(entry.getValue().toString(), context, header));
           }
-          return creativeDiagnosticsPosts;
+          return userPersonalAdAccountsGets;
         } else {
           // Fifth, check if it's an array of objects indexed by id
           boolean isIdIndexedArray = true;
@@ -157,20 +155,20 @@ public class CreativeDiagnosticsPost extends APINode {
               value.getAsJsonObject().get("id") != null &&
               value.getAsJsonObject().get("id").getAsString().equals(key)
             ) {
-              creativeDiagnosticsPosts.add(loadJSON(value.toString(), context, header));
+              userPersonalAdAccountsGets.add(loadJSON(value.toString(), context, header));
             } else {
               isIdIndexedArray = false;
               break;
             }
           }
           if (isIdIndexedArray) {
-            return creativeDiagnosticsPosts;
+            return userPersonalAdAccountsGets;
           }
 
           // Sixth, check if it's pure JsonObject
-          creativeDiagnosticsPosts.clear();
-          creativeDiagnosticsPosts.add(loadJSON(json, context, header));
-          return creativeDiagnosticsPosts;
+          userPersonalAdAccountsGets.clear();
+          userPersonalAdAccountsGets.add(loadJSON(json, context, header));
+          return userPersonalAdAccountsGets;
         }
       }
     } catch (Exception e) {
@@ -198,30 +196,21 @@ public class CreativeDiagnosticsPost extends APINode {
   }
 
 
-  public Object getFieldAppliedConfig() {
-    return mAppliedConfig;
+  public List<Object> getFieldData() {
+    return mData;
   }
 
-  public CreativeDiagnosticsPost setFieldAppliedConfig(Object value) {
-    this.mAppliedConfig = value;
+  public UserPersonalAdAccountsGet setFieldData(List<Object> value) {
+    this.mData = value;
     return this;
   }
 
-  public List<Object> getFieldCreativeStrategies() {
-    return mCreativeStrategies;
+  public Object getFieldPaging() {
+    return mPaging;
   }
 
-  public CreativeDiagnosticsPost setFieldCreativeStrategies(List<Object> value) {
-    this.mCreativeStrategies = value;
-    return this;
-  }
-
-  public String getFieldGenerationRequestId() {
-    return mGenerationRequestId;
-  }
-
-  public CreativeDiagnosticsPost setFieldGenerationRequestId(String value) {
-    this.mGenerationRequestId = value;
+  public UserPersonalAdAccountsGet setFieldPaging(Object value) {
+    this.mPaging = value;
     return this;
   }
 
@@ -241,19 +230,18 @@ public class CreativeDiagnosticsPost extends APINode {
     return gson;
   }
 
-  public CreativeDiagnosticsPost copyFrom(CreativeDiagnosticsPost instance) {
-    this.mAppliedConfig = instance.mAppliedConfig;
-    this.mCreativeStrategies = instance.mCreativeStrategies;
-    this.mGenerationRequestId = instance.mGenerationRequestId;
+  public UserPersonalAdAccountsGet copyFrom(UserPersonalAdAccountsGet instance) {
+    this.mData = instance.mData;
+    this.mPaging = instance.mPaging;
     this.context = instance.context;
     this.rawValue = instance.rawValue;
     return this;
   }
 
-  public static APIRequest.ResponseParser<CreativeDiagnosticsPost> getParser() {
-    return new APIRequest.ResponseParser<CreativeDiagnosticsPost>() {
-      public APINodeList<CreativeDiagnosticsPost> parseResponse(String response, APIContext context, APIRequest<CreativeDiagnosticsPost> request, String header) throws MalformedResponseException {
-        return CreativeDiagnosticsPost.parseResponse(response, context, request, header);
+  public static APIRequest.ResponseParser<UserPersonalAdAccountsGet> getParser() {
+    return new APIRequest.ResponseParser<UserPersonalAdAccountsGet>() {
+      public APINodeList<UserPersonalAdAccountsGet> parseResponse(String response, APIContext context, APIRequest<UserPersonalAdAccountsGet> request, String header) throws MalformedResponseException {
+        return UserPersonalAdAccountsGet.parseResponse(response, context, request, header);
       }
     };
   }

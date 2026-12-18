@@ -1230,6 +1230,8 @@ public class AdRule extends APINode {
   }
 
   public static enum EnumUiCreationSource {
+      @SerializedName("ADS_MCP")
+      VALUE_ADS_MCP("ADS_MCP"),
       @SerializedName("AM_ACCOUNT_OVERVIEW_RECOMMENDATIONS")
       VALUE_AM_ACCOUNT_OVERVIEW_RECOMMENDATIONS("AM_ACCOUNT_OVERVIEW_RECOMMENDATIONS"),
       @SerializedName("AM_ACTIVITY_HISTORY_TABLE")

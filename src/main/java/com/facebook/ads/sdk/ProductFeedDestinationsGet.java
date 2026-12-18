@@ -40,31 +40,27 @@ import com.facebook.ads.sdk.APIException.MalformedResponseException;
  * pull request for this class.
  *
  */
-public class CommercePayout extends APINode {
-  @SerializedName("amount")
-  private Object mAmount = null;
-  @SerializedName("payout_date")
-  private String mPayoutDate = null;
-  @SerializedName("payout_reference_id")
-  private String mPayoutReferenceId = null;
-  @SerializedName("status")
-  private String mStatus = null;
-  @SerializedName("transfer_id")
-  private String mTransferId = null;
+public class ProductFeedDestinationsGet extends APINode {
+  @SerializedName("data")
+  private List<Object> mData = null;
+  @SerializedName("paging")
+  private Object mPaging = null;
+  @SerializedName("summary")
+  private Object mSummary = null;
   protected static Gson gson = null;
 
-  public CommercePayout() {
+  public ProductFeedDestinationsGet() {
   }
 
   public String getId() {
     return null;
   }
-  public static CommercePayout loadJSON(String json, APIContext context, String header) {
-    CommercePayout commercePayout = getGson().fromJson(json, CommercePayout.class);
+  public static ProductFeedDestinationsGet loadJSON(String json, APIContext context, String header) {
+    ProductFeedDestinationsGet productFeedDestinationsGet = getGson().fromJson(json, ProductFeedDestinationsGet.class);
     if (context.isDebug()) {
       JsonParser parser = new JsonParser();
       JsonElement o1 = parser.parse(json);
-      JsonElement o2 = parser.parse(commercePayout.toString());
+      JsonElement o2 = parser.parse(productFeedDestinationsGet.toString());
       if (o1.getAsJsonObject().get("__fb_trace_id__") != null) {
         o2.getAsJsonObject().add("__fb_trace_id__", o1.getAsJsonObject().get("__fb_trace_id__"));
       }
@@ -74,14 +70,14 @@ public class CommercePayout extends APINode {
         context.log("[Object]" + o2);
       }
     }
-    commercePayout.context = context;
-    commercePayout.rawValue = json;
-    commercePayout.header = header;
-    return commercePayout;
+    productFeedDestinationsGet.context = context;
+    productFeedDestinationsGet.rawValue = json;
+    productFeedDestinationsGet.header = header;
+    return productFeedDestinationsGet;
   }
 
-  public static APINodeList<CommercePayout> parseResponse(String json, APIContext context, APIRequest request, String header) throws MalformedResponseException {
-    APINodeList<CommercePayout> commercePayouts = new APINodeList<CommercePayout>(request, json, header);
+  public static APINodeList<ProductFeedDestinationsGet> parseResponse(String json, APIContext context, APIRequest request, String header) throws MalformedResponseException {
+    APINodeList<ProductFeedDestinationsGet> productFeedDestinationsGets = new APINodeList<ProductFeedDestinationsGet>(request, json, header);
     JsonArray arr;
     JsonObject obj;
     JsonParser parser = new JsonParser();
@@ -92,9 +88,9 @@ public class CommercePayout extends APINode {
         // First, check if it's a pure JSON Array
         arr = result.getAsJsonArray();
         for (int i = 0; i < arr.size(); i++) {
-          commercePayouts.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
+          productFeedDestinationsGets.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
         };
-        return commercePayouts;
+        return productFeedDestinationsGets;
       } else if (result.isJsonObject()) {
         obj = result.getAsJsonObject();
         if (obj.has("data")) {
@@ -104,20 +100,20 @@ public class CommercePayout extends APINode {
                 JsonObject cursors = paging.get("cursors").getAsJsonObject();
                 String before = cursors.has("before") ? cursors.get("before").getAsString() : null;
                 String after = cursors.has("after") ? cursors.get("after").getAsString() : null;
-                commercePayouts.setCursors(before, after);
+                productFeedDestinationsGets.setCursors(before, after);
             }
             String previous = paging.has("previous") ? paging.get("previous").getAsString() : null;
             String next = paging.has("next") ? paging.get("next").getAsString() : null;
-            commercePayouts.setPaging(previous, next);
+            productFeedDestinationsGets.setPaging(previous, next);
             if (context.hasAppSecret()) {
-              commercePayouts.setAppSecret(context.getAppSecretProof());
+              productFeedDestinationsGets.setAppSecret(context.getAppSecretProof());
             }
           }
           if (obj.get("data").isJsonArray()) {
             // Second, check if it's a JSON array with "data"
             arr = obj.get("data").getAsJsonArray();
             for (int i = 0; i < arr.size(); i++) {
-              commercePayouts.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
+              productFeedDestinationsGets.add(loadJSON(arr.get(i).getAsJsonObject().toString(), context, header));
             };
           } else if (obj.get("data").isJsonObject()) {
             // Third, check if it's a JSON object with "data"
@@ -128,23 +124,23 @@ public class CommercePayout extends APINode {
                 isRedownload = true;
                 obj = obj.getAsJsonObject(s);
                 for (Map.Entry<String, JsonElement> entry : obj.entrySet()) {
-                  commercePayouts.add(loadJSON(entry.getValue().toString(), context, header));
+                  productFeedDestinationsGets.add(loadJSON(entry.getValue().toString(), context, header));
                 }
                 break;
               }
             }
             if (!isRedownload) {
-              commercePayouts.add(loadJSON(obj.toString(), context, header));
+              productFeedDestinationsGets.add(loadJSON(obj.toString(), context, header));
             }
           }
-          return commercePayouts;
+          return productFeedDestinationsGets;
         } else if (obj.has("images")) {
           // Fourth, check if it's a map of image objects
           obj = obj.get("images").getAsJsonObject();
           for (Map.Entry<String, JsonElement> entry : obj.entrySet()) {
-              commercePayouts.add(loadJSON(entry.getValue().toString(), context, header));
+              productFeedDestinationsGets.add(loadJSON(entry.getValue().toString(), context, header));
           }
-          return commercePayouts;
+          return productFeedDestinationsGets;
         } else {
           // Fifth, check if it's an array of objects indexed by id
           boolean isIdIndexedArray = true;
@@ -161,20 +157,20 @@ public class CommercePayout extends APINode {
               value.getAsJsonObject().get("id") != null &&
               value.getAsJsonObject().get("id").getAsString().equals(key)
             ) {
-              commercePayouts.add(loadJSON(value.toString(), context, header));
+              productFeedDestinationsGets.add(loadJSON(value.toString(), context, header));
             } else {
               isIdIndexedArray = false;
               break;
             }
           }
           if (isIdIndexedArray) {
-            return commercePayouts;
+            return productFeedDestinationsGets;
           }
 
           // Sixth, check if it's pure JsonObject
-          commercePayouts.clear();
-          commercePayouts.add(loadJSON(json, context, header));
-          return commercePayouts;
+          productFeedDestinationsGets.clear();
+          productFeedDestinationsGets.add(loadJSON(json, context, header));
+          return productFeedDestinationsGets;
         }
       }
     } catch (Exception e) {
@@ -202,52 +198,55 @@ public class CommercePayout extends APINode {
   }
 
 
-  public Object getFieldAmount() {
-    return mAmount;
+  public List<Object> getFieldData() {
+    return mData;
   }
 
-  public CommercePayout setFieldAmount(Object value) {
-    this.mAmount = value;
+  public ProductFeedDestinationsGet setFieldData(List<Object> value) {
+    this.mData = value;
     return this;
   }
 
-  public String getFieldPayoutDate() {
-    return mPayoutDate;
+  public Object getFieldPaging() {
+    return mPaging;
   }
 
-  public CommercePayout setFieldPayoutDate(String value) {
-    this.mPayoutDate = value;
+  public ProductFeedDestinationsGet setFieldPaging(Object value) {
+    this.mPaging = value;
     return this;
   }
 
-  public String getFieldPayoutReferenceId() {
-    return mPayoutReferenceId;
+  public Object getFieldSummary() {
+    return mSummary;
   }
 
-  public CommercePayout setFieldPayoutReferenceId(String value) {
-    this.mPayoutReferenceId = value;
-    return this;
-  }
-
-  public String getFieldStatus() {
-    return mStatus;
-  }
-
-  public CommercePayout setFieldStatus(String value) {
-    this.mStatus = value;
-    return this;
-  }
-
-  public String getFieldTransferId() {
-    return mTransferId;
-  }
-
-  public CommercePayout setFieldTransferId(String value) {
-    this.mTransferId = value;
+  public ProductFeedDestinationsGet setFieldSummary(Object value) {
+    this.mSummary = value;
     return this;
   }
 
 
+
+  public static enum EnumDisplayFormat {
+      @SerializedName("CAROUSEL_AD")
+      VALUE_CAROUSEL_AD("CAROUSEL_AD"),
+      @SerializedName("SHOPS_PDP")
+      VALUE_SHOPS_PDP("SHOPS_PDP"),
+      @SerializedName("SINGLE_AD")
+      VALUE_SINGLE_AD("SINGLE_AD"),
+      ;
+
+      private String value;
+
+      private EnumDisplayFormat(String value) {
+        this.value = value;
+      }
+
+      @Override
+      public String toString() {
+        return value;
+      }
+  }
 
 
   synchronized /*package*/ static Gson getGson() {
@@ -263,21 +262,19 @@ public class CommercePayout extends APINode {
     return gson;
   }
 
-  public CommercePayout copyFrom(CommercePayout instance) {
-    this.mAmount = instance.mAmount;
-    this.mPayoutDate = instance.mPayoutDate;
-    this.mPayoutReferenceId = instance.mPayoutReferenceId;
-    this.mStatus = instance.mStatus;
-    this.mTransferId = instance.mTransferId;
+  public ProductFeedDestinationsGet copyFrom(ProductFeedDestinationsGet instance) {
+    this.mData = instance.mData;
+    this.mPaging = instance.mPaging;
+    this.mSummary = instance.mSummary;
     this.context = instance.context;
     this.rawValue = instance.rawValue;
     return this;
   }
 
-  public static APIRequest.ResponseParser<CommercePayout> getParser() {
-    return new APIRequest.ResponseParser<CommercePayout>() {
-      public APINodeList<CommercePayout> parseResponse(String response, APIContext context, APIRequest<CommercePayout> request, String header) throws MalformedResponseException {
-        return CommercePayout.parseResponse(response, context, request, header);
+  public static APIRequest.ResponseParser<ProductFeedDestinationsGet> getParser() {
+    return new APIRequest.ResponseParser<ProductFeedDestinationsGet>() {
+      public APINodeList<ProductFeedDestinationsGet> parseResponse(String response, APIContext context, APIRequest<ProductFeedDestinationsGet> request, String header) throws MalformedResponseException {
+        return ProductFeedDestinationsGet.parseResponse(response, context, request, header);
       }
     };
   }

@@ -662,18 +662,6 @@ public class Page extends APINode {
     return new APIRequestGetCommerceMerchantSettings(this.getPrefixedId().toString(), context);
   }
 
-  public APIRequestGetCommerceOrders getCommerceOrders() {
-    return new APIRequestGetCommerceOrders(this.getPrefixedId().toString(), context);
-  }
-
-  public APIRequestGetCommercePayouts getCommercePayouts() {
-    return new APIRequestGetCommercePayouts(this.getPrefixedId().toString(), context);
-  }
-
-  public APIRequestGetCommerceTransactions getCommerceTransactions() {
-    return new APIRequestGetCommerceTransactions(this.getPrefixedId().toString(), context);
-  }
-
   public APIRequestGetConversations getConversations() {
     return new APIRequestGetConversations(this.getPrefixedId().toString(), context);
   }
@@ -2203,6 +2191,10 @@ public class Page extends APINode {
     }
 
 
+    public APIRequestGetAdsEligibility setAdsAccountId (Long adsAccountId) {
+      this.setParam("ads_account_id", adsAccountId);
+      return this;
+    }
     public APIRequestGetAdsEligibility setAdsAccountId (String adsAccountId) {
       this.setParam("ads_account_id", adsAccountId);
       return this;
@@ -6880,639 +6872,6 @@ public class Page extends APINode {
     }
   }
 
-  public static class APIRequestGetCommerceOrders extends APIRequest<CommerceOrder> {
-
-    APINodeList<CommerceOrder> lastResponse = null;
-    @Override
-    public APINodeList<CommerceOrder> getLastResponse() {
-      return lastResponse;
-    }
-    public static final String[] PARAMS = {
-      "filters",
-      "state",
-      "updated_after",
-      "updated_before",
-    };
-
-    public static final String[] FIELDS = {
-      "buyer_details",
-      "channel",
-      "contains_bopis_items",
-      "created",
-      "estimated_payment_details",
-      "id",
-      "is_group_buy",
-      "is_test_order",
-      "last_updated",
-      "merchant_order_id",
-      "order_status",
-      "selected_shipping_option",
-      "ship_by_date",
-      "shipping_address",
-    };
-
-    @Override
-    public APINodeList<CommerceOrder> parseResponse(String response, String header) throws APIException {
-      return CommerceOrder.parseResponse(response, getContext(), this, header);
-    }
-
-    @Override
-    public APINodeList<CommerceOrder> execute() throws APIException {
-      return execute(new HashMap<String, Object>());
-    }
-
-    @Override
-    public APINodeList<CommerceOrder> execute(Map<String, Object> extraParams) throws APIException {
-      ResponseWrapper rw = executeInternal(extraParams);
-      lastResponse = parseResponse(rw.getBody(),rw.getHeader());
-      return lastResponse;
-    }
-
-    public ListenableFuture<APINodeList<CommerceOrder>> executeAsync() throws APIException {
-      return executeAsync(new HashMap<String, Object>());
-    };
-
-    public ListenableFuture<APINodeList<CommerceOrder>> executeAsync(Map<String, Object> extraParams) throws APIException {
-      return Futures.transform(
-        executeAsyncInternal(extraParams),
-        new Function<ResponseWrapper, APINodeList<CommerceOrder>>() {
-           public APINodeList<CommerceOrder> apply(ResponseWrapper result) {
-             try {
-               return APIRequestGetCommerceOrders.this.parseResponse(result.getBody(), result.getHeader());
-             } catch (Exception e) {
-               throw new RuntimeException(e);
-             }
-           }
-         },
-         MoreExecutors.directExecutor()
-      );
-    };
-
-    public APIRequestGetCommerceOrders(String nodeId, APIContext context) {
-      super(context, nodeId, "/commerce_orders", "GET", Arrays.asList(PARAMS));
-    }
-
-    @Override
-    public APIRequestGetCommerceOrders setParam(String param, Object value) {
-      setParamInternal(param, value);
-      return this;
-    }
-
-    @Override
-    public APIRequestGetCommerceOrders setParams(Map<String, Object> params) {
-      setParamsInternal(params);
-      return this;
-    }
-
-
-    public APIRequestGetCommerceOrders setFilters (List<CommerceOrder.EnumFilters> filters) {
-      this.setParam("filters", filters);
-      return this;
-    }
-    public APIRequestGetCommerceOrders setFilters (String filters) {
-      this.setParam("filters", filters);
-      return this;
-    }
-
-    public APIRequestGetCommerceOrders setState (List<CommerceOrder.EnumState> state) {
-      this.setParam("state", state);
-      return this;
-    }
-    public APIRequestGetCommerceOrders setState (String state) {
-      this.setParam("state", state);
-      return this;
-    }
-
-    public APIRequestGetCommerceOrders setUpdatedAfter (String updatedAfter) {
-      this.setParam("updated_after", updatedAfter);
-      return this;
-    }
-
-    public APIRequestGetCommerceOrders setUpdatedBefore (String updatedBefore) {
-      this.setParam("updated_before", updatedBefore);
-      return this;
-    }
-
-    public APIRequestGetCommerceOrders requestAllFields () {
-      return this.requestAllFields(true);
-    }
-
-    public APIRequestGetCommerceOrders requestAllFields (boolean value) {
-      for (String field : FIELDS) {
-        this.requestField(field, value);
-      }
-      return this;
-    }
-
-    @Override
-    public APIRequestGetCommerceOrders requestFields (List<String> fields) {
-      return this.requestFields(fields, true);
-    }
-
-    @Override
-    public APIRequestGetCommerceOrders requestFields (List<String> fields, boolean value) {
-      for (String field : fields) {
-        this.requestField(field, value);
-      }
-      return this;
-    }
-
-    @Override
-    public APIRequestGetCommerceOrders requestField (String field) {
-      this.requestField(field, true);
-      return this;
-    }
-
-    @Override
-    public APIRequestGetCommerceOrders requestField (String field, boolean value) {
-      this.requestFieldInternal(field, value);
-      return this;
-    }
-
-    public APIRequestGetCommerceOrders requestBuyerDetailsField () {
-      return this.requestBuyerDetailsField(true);
-    }
-    public APIRequestGetCommerceOrders requestBuyerDetailsField (boolean value) {
-      this.requestField("buyer_details", value);
-      return this;
-    }
-    public APIRequestGetCommerceOrders requestChannelField () {
-      return this.requestChannelField(true);
-    }
-    public APIRequestGetCommerceOrders requestChannelField (boolean value) {
-      this.requestField("channel", value);
-      return this;
-    }
-    public APIRequestGetCommerceOrders requestContainsBopisItemsField () {
-      return this.requestContainsBopisItemsField(true);
-    }
-    public APIRequestGetCommerceOrders requestContainsBopisItemsField (boolean value) {
-      this.requestField("contains_bopis_items", value);
-      return this;
-    }
-    public APIRequestGetCommerceOrders requestCreatedField () {
-      return this.requestCreatedField(true);
-    }
-    public APIRequestGetCommerceOrders requestCreatedField (boolean value) {
-      this.requestField("created", value);
-      return this;
-    }
-    public APIRequestGetCommerceOrders requestEstimatedPaymentDetailsField () {
-      return this.requestEstimatedPaymentDetailsField(true);
-    }
-    public APIRequestGetCommerceOrders requestEstimatedPaymentDetailsField (boolean value) {
-      this.requestField("estimated_payment_details", value);
-      return this;
-    }
-    public APIRequestGetCommerceOrders requestIdField () {
-      return this.requestIdField(true);
-    }
-    public APIRequestGetCommerceOrders requestIdField (boolean value) {
-      this.requestField("id", value);
-      return this;
-    }
-    public APIRequestGetCommerceOrders requestIsGroupBuyField () {
-      return this.requestIsGroupBuyField(true);
-    }
-    public APIRequestGetCommerceOrders requestIsGroupBuyField (boolean value) {
-      this.requestField("is_group_buy", value);
-      return this;
-    }
-    public APIRequestGetCommerceOrders requestIsTestOrderField () {
-      return this.requestIsTestOrderField(true);
-    }
-    public APIRequestGetCommerceOrders requestIsTestOrderField (boolean value) {
-      this.requestField("is_test_order", value);
-      return this;
-    }
-    public APIRequestGetCommerceOrders requestLastUpdatedField () {
-      return this.requestLastUpdatedField(true);
-    }
-    public APIRequestGetCommerceOrders requestLastUpdatedField (boolean value) {
-      this.requestField("last_updated", value);
-      return this;
-    }
-    public APIRequestGetCommerceOrders requestMerchantOrderIdField () {
-      return this.requestMerchantOrderIdField(true);
-    }
-    public APIRequestGetCommerceOrders requestMerchantOrderIdField (boolean value) {
-      this.requestField("merchant_order_id", value);
-      return this;
-    }
-    public APIRequestGetCommerceOrders requestOrderStatusField () {
-      return this.requestOrderStatusField(true);
-    }
-    public APIRequestGetCommerceOrders requestOrderStatusField (boolean value) {
-      this.requestField("order_status", value);
-      return this;
-    }
-    public APIRequestGetCommerceOrders requestSelectedShippingOptionField () {
-      return this.requestSelectedShippingOptionField(true);
-    }
-    public APIRequestGetCommerceOrders requestSelectedShippingOptionField (boolean value) {
-      this.requestField("selected_shipping_option", value);
-      return this;
-    }
-    public APIRequestGetCommerceOrders requestShipByDateField () {
-      return this.requestShipByDateField(true);
-    }
-    public APIRequestGetCommerceOrders requestShipByDateField (boolean value) {
-      this.requestField("ship_by_date", value);
-      return this;
-    }
-    public APIRequestGetCommerceOrders requestShippingAddressField () {
-      return this.requestShippingAddressField(true);
-    }
-    public APIRequestGetCommerceOrders requestShippingAddressField (boolean value) {
-      this.requestField("shipping_address", value);
-      return this;
-    }
-  }
-
-  public static class APIRequestGetCommercePayouts extends APIRequest<CommercePayout> {
-
-    APINodeList<CommercePayout> lastResponse = null;
-    @Override
-    public APINodeList<CommercePayout> getLastResponse() {
-      return lastResponse;
-    }
-    public static final String[] PARAMS = {
-      "end_time",
-      "start_time",
-    };
-
-    public static final String[] FIELDS = {
-      "amount",
-      "payout_date",
-      "payout_reference_id",
-      "status",
-      "transfer_id",
-    };
-
-    @Override
-    public APINodeList<CommercePayout> parseResponse(String response, String header) throws APIException {
-      return CommercePayout.parseResponse(response, getContext(), this, header);
-    }
-
-    @Override
-    public APINodeList<CommercePayout> execute() throws APIException {
-      return execute(new HashMap<String, Object>());
-    }
-
-    @Override
-    public APINodeList<CommercePayout> execute(Map<String, Object> extraParams) throws APIException {
-      ResponseWrapper rw = executeInternal(extraParams);
-      lastResponse = parseResponse(rw.getBody(),rw.getHeader());
-      return lastResponse;
-    }
-
-    public ListenableFuture<APINodeList<CommercePayout>> executeAsync() throws APIException {
-      return executeAsync(new HashMap<String, Object>());
-    };
-
-    public ListenableFuture<APINodeList<CommercePayout>> executeAsync(Map<String, Object> extraParams) throws APIException {
-      return Futures.transform(
-        executeAsyncInternal(extraParams),
-        new Function<ResponseWrapper, APINodeList<CommercePayout>>() {
-           public APINodeList<CommercePayout> apply(ResponseWrapper result) {
-             try {
-               return APIRequestGetCommercePayouts.this.parseResponse(result.getBody(), result.getHeader());
-             } catch (Exception e) {
-               throw new RuntimeException(e);
-             }
-           }
-         },
-         MoreExecutors.directExecutor()
-      );
-    };
-
-    public APIRequestGetCommercePayouts(String nodeId, APIContext context) {
-      super(context, nodeId, "/commerce_payouts", "GET", Arrays.asList(PARAMS));
-    }
-
-    @Override
-    public APIRequestGetCommercePayouts setParam(String param, Object value) {
-      setParamInternal(param, value);
-      return this;
-    }
-
-    @Override
-    public APIRequestGetCommercePayouts setParams(Map<String, Object> params) {
-      setParamsInternal(params);
-      return this;
-    }
-
-
-    public APIRequestGetCommercePayouts setEndTime (String endTime) {
-      this.setParam("end_time", endTime);
-      return this;
-    }
-
-    public APIRequestGetCommercePayouts setStartTime (String startTime) {
-      this.setParam("start_time", startTime);
-      return this;
-    }
-
-    public APIRequestGetCommercePayouts requestAllFields () {
-      return this.requestAllFields(true);
-    }
-
-    public APIRequestGetCommercePayouts requestAllFields (boolean value) {
-      for (String field : FIELDS) {
-        this.requestField(field, value);
-      }
-      return this;
-    }
-
-    @Override
-    public APIRequestGetCommercePayouts requestFields (List<String> fields) {
-      return this.requestFields(fields, true);
-    }
-
-    @Override
-    public APIRequestGetCommercePayouts requestFields (List<String> fields, boolean value) {
-      for (String field : fields) {
-        this.requestField(field, value);
-      }
-      return this;
-    }
-
-    @Override
-    public APIRequestGetCommercePayouts requestField (String field) {
-      this.requestField(field, true);
-      return this;
-    }
-
-    @Override
-    public APIRequestGetCommercePayouts requestField (String field, boolean value) {
-      this.requestFieldInternal(field, value);
-      return this;
-    }
-
-    public APIRequestGetCommercePayouts requestAmountField () {
-      return this.requestAmountField(true);
-    }
-    public APIRequestGetCommercePayouts requestAmountField (boolean value) {
-      this.requestField("amount", value);
-      return this;
-    }
-    public APIRequestGetCommercePayouts requestPayoutDateField () {
-      return this.requestPayoutDateField(true);
-    }
-    public APIRequestGetCommercePayouts requestPayoutDateField (boolean value) {
-      this.requestField("payout_date", value);
-      return this;
-    }
-    public APIRequestGetCommercePayouts requestPayoutReferenceIdField () {
-      return this.requestPayoutReferenceIdField(true);
-    }
-    public APIRequestGetCommercePayouts requestPayoutReferenceIdField (boolean value) {
-      this.requestField("payout_reference_id", value);
-      return this;
-    }
-    public APIRequestGetCommercePayouts requestStatusField () {
-      return this.requestStatusField(true);
-    }
-    public APIRequestGetCommercePayouts requestStatusField (boolean value) {
-      this.requestField("status", value);
-      return this;
-    }
-    public APIRequestGetCommercePayouts requestTransferIdField () {
-      return this.requestTransferIdField(true);
-    }
-    public APIRequestGetCommercePayouts requestTransferIdField (boolean value) {
-      this.requestField("transfer_id", value);
-      return this;
-    }
-  }
-
-  public static class APIRequestGetCommerceTransactions extends APIRequest<CommerceOrderTransactionDetail> {
-
-    APINodeList<CommerceOrderTransactionDetail> lastResponse = null;
-    @Override
-    public APINodeList<CommerceOrderTransactionDetail> getLastResponse() {
-      return lastResponse;
-    }
-    public static final String[] PARAMS = {
-      "end_time",
-      "payout_reference_id",
-      "start_time",
-    };
-
-    public static final String[] FIELDS = {
-      "merchant_order_id",
-      "net_payment_amount",
-      "order_created",
-      "order_details",
-      "order_id",
-      "payout_reference_id",
-      "postal_code",
-      "processing_fee",
-      "state",
-      "tax_rate",
-      "transaction_date",
-      "transaction_type",
-      "transfer_id",
-    };
-
-    @Override
-    public APINodeList<CommerceOrderTransactionDetail> parseResponse(String response, String header) throws APIException {
-      return CommerceOrderTransactionDetail.parseResponse(response, getContext(), this, header);
-    }
-
-    @Override
-    public APINodeList<CommerceOrderTransactionDetail> execute() throws APIException {
-      return execute(new HashMap<String, Object>());
-    }
-
-    @Override
-    public APINodeList<CommerceOrderTransactionDetail> execute(Map<String, Object> extraParams) throws APIException {
-      ResponseWrapper rw = executeInternal(extraParams);
-      lastResponse = parseResponse(rw.getBody(),rw.getHeader());
-      return lastResponse;
-    }
-
-    public ListenableFuture<APINodeList<CommerceOrderTransactionDetail>> executeAsync() throws APIException {
-      return executeAsync(new HashMap<String, Object>());
-    };
-
-    public ListenableFuture<APINodeList<CommerceOrderTransactionDetail>> executeAsync(Map<String, Object> extraParams) throws APIException {
-      return Futures.transform(
-        executeAsyncInternal(extraParams),
-        new Function<ResponseWrapper, APINodeList<CommerceOrderTransactionDetail>>() {
-           public APINodeList<CommerceOrderTransactionDetail> apply(ResponseWrapper result) {
-             try {
-               return APIRequestGetCommerceTransactions.this.parseResponse(result.getBody(), result.getHeader());
-             } catch (Exception e) {
-               throw new RuntimeException(e);
-             }
-           }
-         },
-         MoreExecutors.directExecutor()
-      );
-    };
-
-    public APIRequestGetCommerceTransactions(String nodeId, APIContext context) {
-      super(context, nodeId, "/commerce_transactions", "GET", Arrays.asList(PARAMS));
-    }
-
-    @Override
-    public APIRequestGetCommerceTransactions setParam(String param, Object value) {
-      setParamInternal(param, value);
-      return this;
-    }
-
-    @Override
-    public APIRequestGetCommerceTransactions setParams(Map<String, Object> params) {
-      setParamsInternal(params);
-      return this;
-    }
-
-
-    public APIRequestGetCommerceTransactions setEndTime (String endTime) {
-      this.setParam("end_time", endTime);
-      return this;
-    }
-
-    public APIRequestGetCommerceTransactions setPayoutReferenceId (String payoutReferenceId) {
-      this.setParam("payout_reference_id", payoutReferenceId);
-      return this;
-    }
-
-    public APIRequestGetCommerceTransactions setStartTime (String startTime) {
-      this.setParam("start_time", startTime);
-      return this;
-    }
-
-    public APIRequestGetCommerceTransactions requestAllFields () {
-      return this.requestAllFields(true);
-    }
-
-    public APIRequestGetCommerceTransactions requestAllFields (boolean value) {
-      for (String field : FIELDS) {
-        this.requestField(field, value);
-      }
-      return this;
-    }
-
-    @Override
-    public APIRequestGetCommerceTransactions requestFields (List<String> fields) {
-      return this.requestFields(fields, true);
-    }
-
-    @Override
-    public APIRequestGetCommerceTransactions requestFields (List<String> fields, boolean value) {
-      for (String field : fields) {
-        this.requestField(field, value);
-      }
-      return this;
-    }
-
-    @Override
-    public APIRequestGetCommerceTransactions requestField (String field) {
-      this.requestField(field, true);
-      return this;
-    }
-
-    @Override
-    public APIRequestGetCommerceTransactions requestField (String field, boolean value) {
-      this.requestFieldInternal(field, value);
-      return this;
-    }
-
-    public APIRequestGetCommerceTransactions requestMerchantOrderIdField () {
-      return this.requestMerchantOrderIdField(true);
-    }
-    public APIRequestGetCommerceTransactions requestMerchantOrderIdField (boolean value) {
-      this.requestField("merchant_order_id", value);
-      return this;
-    }
-    public APIRequestGetCommerceTransactions requestNetPaymentAmountField () {
-      return this.requestNetPaymentAmountField(true);
-    }
-    public APIRequestGetCommerceTransactions requestNetPaymentAmountField (boolean value) {
-      this.requestField("net_payment_amount", value);
-      return this;
-    }
-    public APIRequestGetCommerceTransactions requestOrderCreatedField () {
-      return this.requestOrderCreatedField(true);
-    }
-    public APIRequestGetCommerceTransactions requestOrderCreatedField (boolean value) {
-      this.requestField("order_created", value);
-      return this;
-    }
-    public APIRequestGetCommerceTransactions requestOrderDetailsField () {
-      return this.requestOrderDetailsField(true);
-    }
-    public APIRequestGetCommerceTransactions requestOrderDetailsField (boolean value) {
-      this.requestField("order_details", value);
-      return this;
-    }
-    public APIRequestGetCommerceTransactions requestOrderIdField () {
-      return this.requestOrderIdField(true);
-    }
-    public APIRequestGetCommerceTransactions requestOrderIdField (boolean value) {
-      this.requestField("order_id", value);
-      return this;
-    }
-    public APIRequestGetCommerceTransactions requestPayoutReferenceIdField () {
-      return this.requestPayoutReferenceIdField(true);
-    }
-    public APIRequestGetCommerceTransactions requestPayoutReferenceIdField (boolean value) {
-      this.requestField("payout_reference_id", value);
-      return this;
-    }
-    public APIRequestGetCommerceTransactions requestPostalCodeField () {
-      return this.requestPostalCodeField(true);
-    }
-    public APIRequestGetCommerceTransactions requestPostalCodeField (boolean value) {
-      this.requestField("postal_code", value);
-      return this;
-    }
-    public APIRequestGetCommerceTransactions requestProcessingFeeField () {
-      return this.requestProcessingFeeField(true);
-    }
-    public APIRequestGetCommerceTransactions requestProcessingFeeField (boolean value) {
-      this.requestField("processing_fee", value);
-      return this;
-    }
-    public APIRequestGetCommerceTransactions requestStateField () {
-      return this.requestStateField(true);
-    }
-    public APIRequestGetCommerceTransactions requestStateField (boolean value) {
-      this.requestField("state", value);
-      return this;
-    }
-    public APIRequestGetCommerceTransactions requestTaxRateField () {
-      return this.requestTaxRateField(true);
-    }
-    public APIRequestGetCommerceTransactions requestTaxRateField (boolean value) {
-      this.requestField("tax_rate", value);
-      return this;
-    }
-    public APIRequestGetCommerceTransactions requestTransactionDateField () {
-      return this.requestTransactionDateField(true);
-    }
-    public APIRequestGetCommerceTransactions requestTransactionDateField (boolean value) {
-      this.requestField("transaction_date", value);
-      return this;
-    }
-    public APIRequestGetCommerceTransactions requestTransactionTypeField () {
-      return this.requestTransactionTypeField(true);
-    }
-    public APIRequestGetCommerceTransactions requestTransactionTypeField (boolean value) {
-      this.requestField("transaction_type", value);
-      return this;
-    }
-    public APIRequestGetCommerceTransactions requestTransferIdField () {
-      return this.requestTransferIdField(true);
-    }
-    public APIRequestGetCommerceTransactions requestTransferIdField (boolean value) {
-      this.requestField("transfer_id", value);
-      return this;
-    }
-  }
-
   public static class APIRequestGetConversations extends APIRequest<UnifiedThread> {
 
     APINodeList<UnifiedThread> lastResponse = null;
@@ -10695,11 +10054,11 @@ public class Page extends APINode {
     }
   }
 
-  public static class APIRequestCreateExtendThreadControl extends APIRequest<Page> {
+  public static class APIRequestCreateExtendThreadControl extends APIRequest<APINode> {
 
-    Page lastResponse = null;
+    APINode lastResponse = null;
     @Override
-    public Page getLastResponse() {
+    public APINode getLastResponse() {
       return lastResponse;
     }
     public static final String[] PARAMS = {
@@ -10711,31 +10070,31 @@ public class Page extends APINode {
     };
 
     @Override
-    public Page parseResponse(String response, String header) throws APIException {
-      return Page.parseResponse(response, getContext(), this, header).head();
+    public APINode parseResponse(String response, String header) throws APIException {
+      return APINode.parseResponse(response, getContext(), this, header).head();
     }
 
     @Override
-    public Page execute() throws APIException {
+    public APINode execute() throws APIException {
       return execute(new HashMap<String, Object>());
     }
 
     @Override
-    public Page execute(Map<String, Object> extraParams) throws APIException {
+    public APINode execute(Map<String, Object> extraParams) throws APIException {
       ResponseWrapper rw = executeInternal(extraParams);
       lastResponse = parseResponse(rw.getBody(), rw.getHeader());
       return lastResponse;
     }
 
-    public ListenableFuture<Page> executeAsync() throws APIException {
+    public ListenableFuture<APINode> executeAsync() throws APIException {
       return executeAsync(new HashMap<String, Object>());
     };
 
-    public ListenableFuture<Page> executeAsync(Map<String, Object> extraParams) throws APIException {
+    public ListenableFuture<APINode> executeAsync(Map<String, Object> extraParams) throws APIException {
       return Futures.transform(
         executeAsyncInternal(extraParams),
-        new Function<ResponseWrapper, Page>() {
-           public Page apply(ResponseWrapper result) {
+        new Function<ResponseWrapper, APINode>() {
+           public APINode apply(ResponseWrapper result) {
              try {
                return APIRequestCreateExtendThreadControl.this.parseResponse(result.getBody(), result.getHeader());
              } catch (Exception e) {
@@ -22517,6 +21876,7 @@ public class Page extends APINode {
     public static final String[] FIELDS = {
       "creation_timestamp",
       "custom_audience_ids",
+      "is_previously_messaged",
       "next_eligible_time",
       "next_eligible_time_for_paid_messaging",
       "notification_messages_frequency",
@@ -22687,6 +22047,13 @@ public class Page extends APINode {
     }
     public APIRequestGetNotificationMessageTokens requestCustomAudienceIdsField (boolean value) {
       this.requestField("custom_audience_ids", value);
+      return this;
+    }
+    public APIRequestGetNotificationMessageTokens requestIsPreviouslyMessagedField () {
+      return this.requestIsPreviouslyMessagedField(true);
+    }
+    public APIRequestGetNotificationMessageTokens requestIsPreviouslyMessagedField (boolean value) {
+      this.requestField("is_previously_messaged", value);
       return this;
     }
     public APIRequestGetNotificationMessageTokens requestNextEligibleTimeField () {
@@ -40197,10 +39564,6 @@ public class Page extends APINode {
   public static enum EnumSubscribedFields {
       @SerializedName("affiliation")
       VALUE_AFFILIATION("affiliation"),
-      @SerializedName("agent_messages")
-      VALUE_AGENT_MESSAGES("agent_messages"),
-      @SerializedName("agent_questions")
-      VALUE_AGENT_QUESTIONS("agent_questions"),
       @SerializedName("attire")
       VALUE_ATTIRE("attire"),
       @SerializedName("awards")

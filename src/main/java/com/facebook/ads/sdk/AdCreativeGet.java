@@ -51,6 +51,8 @@ public class AdCreativeGet extends APINode {
   private Object mAdDisclaimerSpec = null;
   @SerializedName("adlabels")
   private List<Object> mAdlabels = null;
+  @SerializedName("app_experience_spec")
+  private Object mAppExperienceSpec = null;
   @SerializedName("applink_treatment")
   private EnumApplinkTreatment mApplinkTreatment = null;
   @SerializedName("asset_feed_spec")
@@ -113,6 +115,8 @@ public class AdCreativeGet extends APINode {
   private String mImageHash = null;
   @SerializedName("image_url")
   private String mImageUrl = null;
+  @SerializedName("instagram_actor_id")
+  private Long mInstagramActorId = null;
   @SerializedName("instagram_branded_content")
   private Object mInstagramBrandedContent = null;
   @SerializedName("instagram_permalink_url")
@@ -161,6 +165,8 @@ public class AdCreativeGet extends APINode {
   private Long mPlayableAssetId = null;
   @SerializedName("portrait_customizations")
   private Object mPortraitCustomizations = null;
+  @SerializedName("product_data")
+  private List<Object> mProductData = null;
   @SerializedName("product_set_id")
   private Long mProductSetId = null;
   @SerializedName("product_suggestion_settings")
@@ -186,7 +192,7 @@ public class AdCreativeGet extends APINode {
   @SerializedName("threads_user_id")
   private Long mThreadsUserId = null;
   @SerializedName("thumbnail_id")
-  private Long mThumbnailId = null;
+  private String mThumbnailId = null;
   @SerializedName("thumbnail_url")
   private String mThumbnailUrl = null;
   @SerializedName("title")
@@ -396,6 +402,15 @@ public class AdCreativeGet extends APINode {
 
   public AdCreativeGet setFieldAdlabels(List<Object> value) {
     this.mAdlabels = value;
+    return this;
+  }
+
+  public Object getFieldAppExperienceSpec() {
+    return mAppExperienceSpec;
+  }
+
+  public AdCreativeGet setFieldAppExperienceSpec(Object value) {
+    this.mAppExperienceSpec = value;
     return this;
   }
 
@@ -678,6 +693,15 @@ public class AdCreativeGet extends APINode {
     return this;
   }
 
+  public Long getFieldInstagramActorId() {
+    return mInstagramActorId;
+  }
+
+  public AdCreativeGet setFieldInstagramActorId(Long value) {
+    this.mInstagramActorId = value;
+    return this;
+  }
+
   public Object getFieldInstagramBrandedContent() {
     return mInstagramBrandedContent;
   }
@@ -894,6 +918,15 @@ public class AdCreativeGet extends APINode {
     return this;
   }
 
+  public List<Object> getFieldProductData() {
+    return mProductData;
+  }
+
+  public AdCreativeGet setFieldProductData(List<Object> value) {
+    this.mProductData = value;
+    return this;
+  }
+
   public Long getFieldProductSetId() {
     return mProductSetId;
   }
@@ -1002,11 +1035,11 @@ public class AdCreativeGet extends APINode {
     return this;
   }
 
-  public Long getFieldThumbnailId() {
+  public String getFieldThumbnailId() {
     return mThumbnailId;
   }
 
-  public AdCreativeGet setFieldThumbnailId(Long value) {
+  public AdCreativeGet setFieldThumbnailId(String value) {
     this.mThumbnailId = value;
     return this;
   }
@@ -1679,6 +1712,7 @@ public class AdCreativeGet extends APINode {
     this.mActorType = instance.mActorType;
     this.mAdDisclaimerSpec = instance.mAdDisclaimerSpec;
     this.mAdlabels = instance.mAdlabels;
+    this.mAppExperienceSpec = instance.mAppExperienceSpec;
     this.mApplinkTreatment = instance.mApplinkTreatment;
     this.mAssetFeedSpec = instance.mAssetFeedSpec;
     this.mAuthorizationCategory = instance.mAuthorizationCategory;
@@ -1710,6 +1744,7 @@ public class AdCreativeGet extends APINode {
     this.mImageCrops = instance.mImageCrops;
     this.mImageHash = instance.mImageHash;
     this.mImageUrl = instance.mImageUrl;
+    this.mInstagramActorId = instance.mInstagramActorId;
     this.mInstagramBrandedContent = instance.mInstagramBrandedContent;
     this.mInstagramPermalinkUrl = instance.mInstagramPermalinkUrl;
     this.mInstagramUserId = instance.mInstagramUserId;
@@ -1734,6 +1769,7 @@ public class AdCreativeGet extends APINode {
     this.mPlatformCustomizations = instance.mPlatformCustomizations;
     this.mPlayableAssetId = instance.mPlayableAssetId;
     this.mPortraitCustomizations = instance.mPortraitCustomizations;
+    this.mProductData = instance.mProductData;
     this.mProductSetId = instance.mProductSetId;
     this.mProductSuggestionSettings = instance.mProductSuggestionSettings;
     this.mRecommenderSettings = instance.mRecommenderSettings;

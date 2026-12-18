@@ -1543,6 +1543,7 @@ public class AdStudy extends APINode {
       "creative_test_config",
       "description",
       "end_time",
+      "execution_options",
       "name",
       "objectives",
       "observation_end_time",
@@ -1663,6 +1664,15 @@ public class AdStudy extends APINode {
       return this;
     }
 
+    public APIRequestUpdate setExecutionOptions (List<AdStudy.EnumExecutionOptions> executionOptions) {
+      this.setParam("execution_options", executionOptions);
+      return this;
+    }
+    public APIRequestUpdate setExecutionOptions (String executionOptions) {
+      this.setParam("execution_options", executionOptions);
+      return this;
+    }
+
     public APIRequestUpdate setName (String name) {
       this.setParam("name", name);
       return this;
@@ -1749,6 +1759,23 @@ public class AdStudy extends APINode {
       return this;
     }
 
+  }
+
+  public static enum EnumExecutionOptions {
+      @SerializedName("validate_only")
+      VALUE_VALIDATE_ONLY("validate_only"),
+      ;
+
+      private String value;
+
+      private EnumExecutionOptions(String value) {
+        this.value = value;
+      }
+
+      @Override
+      public String toString() {
+        return value;
+      }
   }
 
   public static enum EnumType {

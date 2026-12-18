@@ -6846,6 +6846,8 @@ public class AdVideo extends APINode {
       VALUE_AUDIO_BROADCAST("AUDIO_BROADCAST"),
       @SerializedName("AUDIO_COMMENT")
       VALUE_AUDIO_COMMENT("AUDIO_COMMENT"),
+      @SerializedName("BRAND_PITCH_SUBMISSION")
+      VALUE_BRAND_PITCH_SUBMISSION("BRAND_PITCH_SUBMISSION"),
       @SerializedName("BROADCAST")
       VALUE_BROADCAST("BROADCAST"),
       @SerializedName("CANVAS")

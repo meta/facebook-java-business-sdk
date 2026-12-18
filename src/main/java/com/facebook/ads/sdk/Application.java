@@ -1556,6 +1556,7 @@ public class Application extends APINode {
       "advertiser_id",
       "advertiser_tracking_enabled",
       "anon_id",
+      "anon_id_early_read",
       "app_user_id",
       "application_tracking_enabled",
       "attribution",
@@ -1685,6 +1686,15 @@ public class Application extends APINode {
 
     public APIRequestCreateActivity setAnonId (String anonId) {
       this.setParam("anon_id", anonId);
+      return this;
+    }
+
+    public APIRequestCreateActivity setAnonIdEarlyRead (Boolean anonIdEarlyRead) {
+      this.setParam("anon_id_early_read", anonIdEarlyRead);
+      return this;
+    }
+    public APIRequestCreateActivity setAnonIdEarlyRead (String anonIdEarlyRead) {
+      this.setParam("anon_id_early_read", anonIdEarlyRead);
       return this;
     }
 

@@ -45,6 +45,8 @@ public class AssignedAdAccountsGet extends APINode {
   private List<Object> mData = null;
   @SerializedName("paging")
   private Object mPaging = null;
+  @SerializedName("summary")
+  private Object mSummary = null;
   protected static Gson gson = null;
 
   public AssignedAdAccountsGet() {
@@ -214,6 +216,15 @@ public class AssignedAdAccountsGet extends APINode {
     return this;
   }
 
+  public Object getFieldSummary() {
+    return mSummary;
+  }
+
+  public AssignedAdAccountsGet setFieldSummary(Object value) {
+    this.mSummary = value;
+    return this;
+  }
+
 
 
 
@@ -233,6 +244,7 @@ public class AssignedAdAccountsGet extends APINode {
   public AssignedAdAccountsGet copyFrom(AssignedAdAccountsGet instance) {
     this.mData = instance.mData;
     this.mPaging = instance.mPaging;
+    this.mSummary = instance.mSummary;
     this.context = instance.context;
     this.rawValue = instance.rawValue;
     return this;

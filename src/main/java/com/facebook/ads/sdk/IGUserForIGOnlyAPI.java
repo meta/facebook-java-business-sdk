@@ -4063,8 +4063,6 @@ public class IGUserForIGOnlyAPI extends APINode {
   }
 
   public static enum EnumSubscribedFields {
-      @SerializedName("agent_messages")
-      VALUE_AGENT_MESSAGES("agent_messages"),
       @SerializedName("comment_poll_response")
       VALUE_COMMENT_POLL_RESPONSE("comment_poll_response"),
       @SerializedName("comments")

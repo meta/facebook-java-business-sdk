@@ -300,6 +300,10 @@ public class InstagramInsightsResult extends APINode {
   }
 
   public static enum EnumMetric {
+      @SerializedName("combined_follows")
+      VALUE_COMBINED_FOLLOWS("combined_follows"),
+      @SerializedName("combined_views")
+      VALUE_COMBINED_VIEWS("combined_views"),
       @SerializedName("comments")
       VALUE_COMMENTS("comments"),
       @SerializedName("crossposted_views")

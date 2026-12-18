@@ -193,8 +193,8 @@ public class AdCampaign extends APINode {
     return getGson().toJson(this);
   }
 
-  public APIRequestGendelete gendelete() {
-    return new APIRequestGendelete(this.getId(), context);
+  public APIRequestGenget genget() {
+    return new APIRequestGenget(this.getId(), context);
   }
 
 
@@ -209,47 +209,48 @@ public class AdCampaign extends APINode {
 
 
 
-  public static class APIRequestGendelete extends APIRequest<AdCampaignDelete> {
+  public static class APIRequestGenget extends APIRequest<AdCampaignGet> {
 
-    APINodeList<AdCampaignDelete> lastResponse = null;
+    APINodeList<AdCampaignGet> lastResponse = null;
     @Override
-    public APINodeList<AdCampaignDelete> getLastResponse() {
+    public APINodeList<AdCampaignGet> getLastResponse() {
       return lastResponse;
     }
     public static final String[] PARAMS = {
+      "fields",
     };
 
     public static final String[] FIELDS = {
     };
 
     @Override
-    public APINodeList<AdCampaignDelete> parseResponse(String response, String header) throws APIException {
-      return AdCampaignDelete.parseResponse(response, getContext(), this, header);
+    public APINodeList<AdCampaignGet> parseResponse(String response, String header) throws APIException {
+      return AdCampaignGet.parseResponse(response, getContext(), this, header);
     }
 
     @Override
-    public APINodeList<AdCampaignDelete> execute() throws APIException {
+    public APINodeList<AdCampaignGet> execute() throws APIException {
       return execute(new HashMap<String, Object>());
     }
 
     @Override
-    public APINodeList<AdCampaignDelete> execute(Map<String, Object> extraParams) throws APIException {
+    public APINodeList<AdCampaignGet> execute(Map<String, Object> extraParams) throws APIException {
       ResponseWrapper rw = executeInternal(extraParams);
       lastResponse = parseResponse(rw.getBody(),rw.getHeader());
       return lastResponse;
     }
 
-    public ListenableFuture<APINodeList<AdCampaignDelete>> executeAsync() throws APIException {
+    public ListenableFuture<APINodeList<AdCampaignGet>> executeAsync() throws APIException {
       return executeAsync(new HashMap<String, Object>());
     };
 
-    public ListenableFuture<APINodeList<AdCampaignDelete>> executeAsync(Map<String, Object> extraParams) throws APIException {
+    public ListenableFuture<APINodeList<AdCampaignGet>> executeAsync(Map<String, Object> extraParams) throws APIException {
       return Futures.transform(
         executeAsyncInternal(extraParams),
-        new Function<ResponseWrapper, APINodeList<AdCampaignDelete>>() {
-           public APINodeList<AdCampaignDelete> apply(ResponseWrapper result) {
+        new Function<ResponseWrapper, APINodeList<AdCampaignGet>>() {
+           public APINodeList<AdCampaignGet> apply(ResponseWrapper result) {
              try {
-               return APIRequestGendelete.this.parseResponse(result.getBody(), result.getHeader());
+               return APIRequestGenget.this.parseResponse(result.getBody(), result.getHeader());
              } catch (Exception e) {
                throw new RuntimeException(e);
              }
@@ -259,28 +260,33 @@ public class AdCampaign extends APINode {
       );
     };
 
-    public APIRequestGendelete(String nodeId, APIContext context) {
-      super(context, nodeId, "/", "DELETE", Arrays.asList(PARAMS));
+    public APIRequestGenget(String nodeId, APIContext context) {
+      super(context, nodeId, "/", "GET", Arrays.asList(PARAMS));
     }
 
     @Override
-    public APIRequestGendelete setParam(String param, Object value) {
+    public APIRequestGenget setParam(String param, Object value) {
       setParamInternal(param, value);
       return this;
     }
 
     @Override
-    public APIRequestGendelete setParams(Map<String, Object> params) {
+    public APIRequestGenget setParams(Map<String, Object> params) {
       setParamsInternal(params);
       return this;
     }
 
 
-    public APIRequestGendelete requestAllFields () {
+    public APIRequestGenget setFields (String fields) {
+      this.setParam("fields", fields);
+      return this;
+    }
+
+    public APIRequestGenget requestAllFields () {
       return this.requestAllFields(true);
     }
 
-    public APIRequestGendelete requestAllFields (boolean value) {
+    public APIRequestGenget requestAllFields (boolean value) {
       for (String field : FIELDS) {
         this.requestField(field, value);
       }
@@ -288,12 +294,12 @@ public class AdCampaign extends APINode {
     }
 
     @Override
-    public APIRequestGendelete requestFields (List<String> fields) {
+    public APIRequestGenget requestFields (List<String> fields) {
       return this.requestFields(fields, true);
     }
 
     @Override
-    public APIRequestGendelete requestFields (List<String> fields, boolean value) {
+    public APIRequestGenget requestFields (List<String> fields, boolean value) {
       for (String field : fields) {
         this.requestField(field, value);
       }
@@ -301,13 +307,13 @@ public class AdCampaign extends APINode {
     }
 
     @Override
-    public APIRequestGendelete requestField (String field) {
+    public APIRequestGenget requestField (String field) {
       this.requestField(field, true);
       return this;
     }
 
     @Override
-    public APIRequestGendelete requestField (String field, boolean value) {
+    public APIRequestGenget requestField (String field, boolean value) {
       this.requestFieldInternal(field, value);
       return this;
     }

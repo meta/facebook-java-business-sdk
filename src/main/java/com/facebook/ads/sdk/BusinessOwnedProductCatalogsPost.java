@@ -121,6 +121,8 @@ public class BusinessOwnedProductCatalogsPost extends APINode {
   private List<String> mFallbackImageUrl = null;
   @SerializedName("feed_count")
   private Long mFeedCount = null;
+  @SerializedName("flights")
+  private Object mFlights = null;
   @SerializedName("has_external_event_source_associated_skip_privacy")
   private Boolean mHasExternalEventSourceAssociatedSkipPrivacy = null;
   @SerializedName("has_issues")
@@ -137,6 +139,8 @@ public class BusinessOwnedProductCatalogsPost extends APINode {
   private Long mHpiCount = null;
   @SerializedName("id")
   private Long mId = null;
+  @SerializedName("internal_catalog_segment_use_cases")
+  private List<String> mInternalCatalogSegmentUseCases = null;
   @SerializedName("is_catalog_segment")
   private Boolean mIsCatalogSegment = null;
   @SerializedName("is_eligible_for_category_targeting")
@@ -179,6 +183,8 @@ public class BusinessOwnedProductCatalogsPost extends APINode {
   private EnumSuggestedConversionEvent mSuggestedConversionEvent = null;
   @SerializedName("user_tasks")
   private Object mUserTasks = null;
+  @SerializedName("vehicle_offers")
+  private Object mVehicleOffers = null;
   @SerializedName("vehicles")
   private Object mVehicles = null;
   @SerializedName("vertical")
@@ -696,6 +702,15 @@ public class BusinessOwnedProductCatalogsPost extends APINode {
     return this;
   }
 
+  public Object getFieldFlights() {
+    return mFlights;
+  }
+
+  public BusinessOwnedProductCatalogsPost setFieldFlights(Object value) {
+    this.mFlights = value;
+    return this;
+  }
+
   public Boolean getFieldHasExternalEventSourceAssociatedSkipPrivacy() {
     return mHasExternalEventSourceAssociatedSkipPrivacy;
   }
@@ -765,6 +780,15 @@ public class BusinessOwnedProductCatalogsPost extends APINode {
 
   public BusinessOwnedProductCatalogsPost setFieldId(Long value) {
     this.mId = value;
+    return this;
+  }
+
+  public List<String> getFieldInternalCatalogSegmentUseCases() {
+    return mInternalCatalogSegmentUseCases;
+  }
+
+  public BusinessOwnedProductCatalogsPost setFieldInternalCatalogSegmentUseCases(List<String> value) {
+    this.mInternalCatalogSegmentUseCases = value;
     return this;
   }
 
@@ -954,6 +978,15 @@ public class BusinessOwnedProductCatalogsPost extends APINode {
 
   public BusinessOwnedProductCatalogsPost setFieldUserTasks(Object value) {
     this.mUserTasks = value;
+    return this;
+  }
+
+  public Object getFieldVehicleOffers() {
+    return mVehicleOffers;
+  }
+
+  public BusinessOwnedProductCatalogsPost setFieldVehicleOffers(Object value) {
+    this.mVehicleOffers = value;
     return this;
   }
 
@@ -1183,6 +1216,7 @@ public class BusinessOwnedProductCatalogsPost extends APINode {
     this.mExternalEventSources = instance.mExternalEventSources;
     this.mFallbackImageUrl = instance.mFallbackImageUrl;
     this.mFeedCount = instance.mFeedCount;
+    this.mFlights = instance.mFlights;
     this.mHasExternalEventSourceAssociatedSkipPrivacy = instance.mHasExternalEventSourceAssociatedSkipPrivacy;
     this.mHasIssues = instance.mHasIssues;
     this.mHasLocalizedOverrides = instance.mHasLocalizedOverrides;
@@ -1191,6 +1225,7 @@ public class BusinessOwnedProductCatalogsPost extends APINode {
     this.mHotels = instance.mHotels;
     this.mHpiCount = instance.mHpiCount;
     this.mId = instance.mId;
+    this.mInternalCatalogSegmentUseCases = instance.mInternalCatalogSegmentUseCases;
     this.mIsCatalogSegment = instance.mIsCatalogSegment;
     this.mIsEligibleForCategoryTargeting = instance.mIsEligibleForCategoryTargeting;
     this.mIsEligibleForCheckout = instance.mIsEligibleForCheckout;
@@ -1212,6 +1247,7 @@ public class BusinessOwnedProductCatalogsPost extends APINode {
     this.mSubVertical = instance.mSubVertical;
     this.mSuggestedConversionEvent = instance.mSuggestedConversionEvent;
     this.mUserTasks = instance.mUserTasks;
+    this.mVehicleOffers = instance.mVehicleOffers;
     this.mVehicles = instance.mVehicles;
     this.mVertical = instance.mVertical;
     this.mWebsiteOnboardingSettings = instance.mWebsiteOnboardingSettings;

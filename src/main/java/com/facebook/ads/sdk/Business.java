@@ -1923,6 +1923,7 @@ public class Business extends APINode {
       "creative_test_config",
       "description",
       "end_time",
+      "execution_options",
       "name",
       "objectives",
       "observation_end_time",
@@ -2040,6 +2041,15 @@ public class Business extends APINode {
     }
     public APIRequestCreateAdStudy setEndTime (String endTime) {
       this.setParam("end_time", endTime);
+      return this;
+    }
+
+    public APIRequestCreateAdStudy setExecutionOptions (List<AdStudy.EnumExecutionOptions> executionOptions) {
+      this.setParam("execution_options", executionOptions);
+      return this;
+    }
+    public APIRequestCreateAdStudy setExecutionOptions (String executionOptions) {
+      this.setParam("execution_options", executionOptions);
       return this;
     }
 
@@ -10734,6 +10744,7 @@ public class Business extends APINode {
       "primary_funding_id",
       "purchase_order_number",
       "service_pricing_policy",
+      "service_pricing_policy_info",
       "status",
       "template_auto_archival_enabled",
       "timezone_id",
@@ -11011,6 +11022,13 @@ public class Business extends APINode {
     }
     public APIRequestGetClientWhatsAppBusinessAccounts requestServicePricingPolicyField (boolean value) {
       this.requestField("service_pricing_policy", value);
+      return this;
+    }
+    public APIRequestGetClientWhatsAppBusinessAccounts requestServicePricingPolicyInfoField () {
+      return this.requestServicePricingPolicyInfoField(true);
+    }
+    public APIRequestGetClientWhatsAppBusinessAccounts requestServicePricingPolicyInfoField (boolean value) {
+      this.requestField("service_pricing_policy_info", value);
       return this;
     }
     public APIRequestGetClientWhatsAppBusinessAccounts requestStatusField () {
@@ -11556,7 +11574,7 @@ public class Business extends APINode {
       return this;
     }
 
-    public APIRequestGetCollaborativeAdsCollaborationRequests setSource (CPASCollaborationRequest.EnumSource source) {
+    public APIRequestGetCollaborativeAdsCollaborationRequests setSource (List<CPASCollaborationRequest.EnumSource> source) {
       this.setParam("source", source);
       return this;
     }
@@ -22205,6 +22223,7 @@ public class Business extends APINode {
       "primary_funding_id",
       "purchase_order_number",
       "service_pricing_policy",
+      "service_pricing_policy_info",
       "status",
       "template_auto_archival_enabled",
       "timezone_id",
@@ -22482,6 +22501,13 @@ public class Business extends APINode {
     }
     public APIRequestGetOwnedWhatsAppBusinessAccounts requestServicePricingPolicyField (boolean value) {
       this.requestField("service_pricing_policy", value);
+      return this;
+    }
+    public APIRequestGetOwnedWhatsAppBusinessAccounts requestServicePricingPolicyInfoField () {
+      return this.requestServicePricingPolicyInfoField(true);
+    }
+    public APIRequestGetOwnedWhatsAppBusinessAccounts requestServicePricingPolicyInfoField (boolean value) {
+      this.requestField("service_pricing_policy_info", value);
       return this;
     }
     public APIRequestGetOwnedWhatsAppBusinessAccounts requestStatusField () {
@@ -27199,6 +27225,31 @@ public class Business extends APINode {
       }
   }
 
+  public static enum EnumPermittedTasks {
+      @SerializedName("AA_ANALYZE")
+      VALUE_AA_ANALYZE("AA_ANALYZE"),
+      @SerializedName("ADVERTISE")
+      VALUE_ADVERTISE("ADVERTISE"),
+      @SerializedName("ANALYZE")
+      VALUE_ANALYZE("ANALYZE"),
+      @SerializedName("DRAFT")
+      VALUE_DRAFT("DRAFT"),
+      @SerializedName("MANAGE")
+      VALUE_MANAGE("MANAGE"),
+      ;
+
+      private String value;
+
+      private EnumPermittedTasks(String value) {
+        this.value = value;
+      }
+
+      @Override
+      public String toString() {
+        return value;
+      }
+  }
+
   public static enum EnumTwoFactorType {
       @SerializedName("admin_required")
       VALUE_ADMIN_REQUIRED("admin_required"),
@@ -27272,75 +27323,6 @@ public class Business extends APINode {
       private String value;
 
       private EnumVertical(String value) {
-        this.value = value;
-      }
-
-      @Override
-      public String toString() {
-        return value;
-      }
-  }
-
-  public static enum EnumPermittedTasks {
-      @SerializedName("ADVERTISE")
-      VALUE_ADVERTISE("ADVERTISE"),
-      @SerializedName("ANALYZE")
-      VALUE_ANALYZE("ANALYZE"),
-      @SerializedName("CREATE_CONTENT")
-      VALUE_CREATE_CONTENT("CREATE_CONTENT"),
-      @SerializedName("GLOBAL_STRUCTURE_MANAGEMENT")
-      VALUE_GLOBAL_STRUCTURE_MANAGEMENT("GLOBAL_STRUCTURE_MANAGEMENT"),
-      @SerializedName("MANAGE")
-      VALUE_MANAGE("MANAGE"),
-      @SerializedName("MANAGE_LEADS")
-      VALUE_MANAGE_LEADS("MANAGE_LEADS"),
-      @SerializedName("MESSAGING")
-      VALUE_MESSAGING("MESSAGING"),
-      @SerializedName("MODERATE")
-      VALUE_MODERATE("MODERATE"),
-      @SerializedName("MODERATE_COMMUNITY")
-      VALUE_MODERATE_COMMUNITY("MODERATE_COMMUNITY"),
-      @SerializedName("PAGES_MESSAGING")
-      VALUE_PAGES_MESSAGING("PAGES_MESSAGING"),
-      @SerializedName("PAGES_MESSAGING_SUBSCRIPTIONS")
-      VALUE_PAGES_MESSAGING_SUBSCRIPTIONS("PAGES_MESSAGING_SUBSCRIPTIONS"),
-      @SerializedName("PROFILE_PLUS_ADVERTISE")
-      VALUE_PROFILE_PLUS_ADVERTISE("PROFILE_PLUS_ADVERTISE"),
-      @SerializedName("PROFILE_PLUS_ANALYZE")
-      VALUE_PROFILE_PLUS_ANALYZE("PROFILE_PLUS_ANALYZE"),
-      @SerializedName("PROFILE_PLUS_CREATE_CONTENT")
-      VALUE_PROFILE_PLUS_CREATE_CONTENT("PROFILE_PLUS_CREATE_CONTENT"),
-      @SerializedName("PROFILE_PLUS_CREATIVE_MANAGEMENT")
-      VALUE_PROFILE_PLUS_CREATIVE_MANAGEMENT("PROFILE_PLUS_CREATIVE_MANAGEMENT"),
-      @SerializedName("PROFILE_PLUS_CREATOR_MANAGEMENT")
-      VALUE_PROFILE_PLUS_CREATOR_MANAGEMENT("PROFILE_PLUS_CREATOR_MANAGEMENT"),
-      @SerializedName("PROFILE_PLUS_FACEBOOK_ACCESS")
-      VALUE_PROFILE_PLUS_FACEBOOK_ACCESS("PROFILE_PLUS_FACEBOOK_ACCESS"),
-      @SerializedName("PROFILE_PLUS_FULL_CONTROL")
-      VALUE_PROFILE_PLUS_FULL_CONTROL("PROFILE_PLUS_FULL_CONTROL"),
-      @SerializedName("PROFILE_PLUS_GLOBAL_STRUCTURE_MANAGEMENT")
-      VALUE_PROFILE_PLUS_GLOBAL_STRUCTURE_MANAGEMENT("PROFILE_PLUS_GLOBAL_STRUCTURE_MANAGEMENT"),
-      @SerializedName("PROFILE_PLUS_MANAGE")
-      VALUE_PROFILE_PLUS_MANAGE("PROFILE_PLUS_MANAGE"),
-      @SerializedName("PROFILE_PLUS_MANAGE_LEADS")
-      VALUE_PROFILE_PLUS_MANAGE_LEADS("PROFILE_PLUS_MANAGE_LEADS"),
-      @SerializedName("PROFILE_PLUS_MESSAGING")
-      VALUE_PROFILE_PLUS_MESSAGING("PROFILE_PLUS_MESSAGING"),
-      @SerializedName("PROFILE_PLUS_MODERATE")
-      VALUE_PROFILE_PLUS_MODERATE("PROFILE_PLUS_MODERATE"),
-      @SerializedName("PROFILE_PLUS_MODERATE_DELEGATE_COMMUNITY")
-      VALUE_PROFILE_PLUS_MODERATE_DELEGATE_COMMUNITY("PROFILE_PLUS_MODERATE_DELEGATE_COMMUNITY"),
-      @SerializedName("PROFILE_PLUS_REVENUE")
-      VALUE_PROFILE_PLUS_REVENUE("PROFILE_PLUS_REVENUE"),
-      @SerializedName("READ_PAGE_MAILBOXES")
-      VALUE_READ_PAGE_MAILBOXES("READ_PAGE_MAILBOXES"),
-      @SerializedName("VIEW_MONETIZATION_INSIGHTS")
-      VALUE_VIEW_MONETIZATION_INSIGHTS("VIEW_MONETIZATION_INSIGHTS"),
-      ;
-
-      private String value;
-
-      private EnumPermittedTasks(String value) {
         this.value = value;
       }
 

@@ -51,6 +51,8 @@ public class AdCreativeLinkDataCallToActionValue extends APINode {
   private String mApplication = null;
   @SerializedName("event_id")
   private String mEventId = null;
+  @SerializedName("instagram_profile_cta_destination")
+  private String mInstagramProfileCtaDestination = null;
   @SerializedName("ios_url")
   private String mIosUrl = null;
   @SerializedName("land_on_whatsapp_catalog")
@@ -269,6 +271,15 @@ public class AdCreativeLinkDataCallToActionValue extends APINode {
     return this;
   }
 
+  public String getFieldInstagramProfileCtaDestination() {
+    return mInstagramProfileCtaDestination;
+  }
+
+  public AdCreativeLinkDataCallToActionValue setFieldInstagramProfileCtaDestination(String value) {
+    this.mInstagramProfileCtaDestination = value;
+    return this;
+  }
+
   public String getFieldIosUrl() {
     return mIosUrl;
   }
@@ -390,6 +401,7 @@ public class AdCreativeLinkDataCallToActionValue extends APINode {
     this.mAppLink = instance.mAppLink;
     this.mApplication = instance.mApplication;
     this.mEventId = instance.mEventId;
+    this.mInstagramProfileCtaDestination = instance.mInstagramProfileCtaDestination;
     this.mIosUrl = instance.mIosUrl;
     this.mLandOnWhatsappCatalog = instance.mLandOnWhatsappCatalog;
     this.mLandOnWhatsappProfile = instance.mLandOnWhatsappProfile;

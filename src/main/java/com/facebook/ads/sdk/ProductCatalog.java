@@ -2998,6 +2998,7 @@ public class ProductCatalog extends APINode {
     };
 
     public static final String[] FIELDS = {
+      "additional_utm_params",
       "agency_business",
       "id",
       "product_catalog_proxy_id",
@@ -3096,6 +3097,13 @@ public class ProductCatalog extends APINode {
       return this;
     }
 
+    public APIRequestGetCollaborativeAdsShareSettings requestAdditionalUtmParamsField () {
+      return this.requestAdditionalUtmParamsField(true);
+    }
+    public APIRequestGetCollaborativeAdsShareSettings requestAdditionalUtmParamsField (boolean value) {
+      this.requestField("additional_utm_params", value);
+      return this;
+    }
     public APIRequestGetCollaborativeAdsShareSettings requestAgencyBusinessField () {
       return this.requestAgencyBusinessField(true);
     }

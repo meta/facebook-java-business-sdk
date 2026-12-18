@@ -888,11 +888,11 @@ public class User extends APINode {
 
   }
 
-  public static class APIRequestCreateAccessToken extends APIRequest<User> {
+  public static class APIRequestCreateAccessToken extends APIRequest<APINode> {
 
-    User lastResponse = null;
+    APINode lastResponse = null;
     @Override
-    public User getLastResponse() {
+    public APINode getLastResponse() {
       return lastResponse;
     }
     public static final String[] PARAMS = {
@@ -906,31 +906,31 @@ public class User extends APINode {
     };
 
     @Override
-    public User parseResponse(String response, String header) throws APIException {
-      return User.parseResponse(response, getContext(), this, header).head();
+    public APINode parseResponse(String response, String header) throws APIException {
+      return APINode.parseResponse(response, getContext(), this, header).head();
     }
 
     @Override
-    public User execute() throws APIException {
+    public APINode execute() throws APIException {
       return execute(new HashMap<String, Object>());
     }
 
     @Override
-    public User execute(Map<String, Object> extraParams) throws APIException {
+    public APINode execute(Map<String, Object> extraParams) throws APIException {
       ResponseWrapper rw = executeInternal(extraParams);
       lastResponse = parseResponse(rw.getBody(), rw.getHeader());
       return lastResponse;
     }
 
-    public ListenableFuture<User> executeAsync() throws APIException {
+    public ListenableFuture<APINode> executeAsync() throws APIException {
       return executeAsync(new HashMap<String, Object>());
     };
 
-    public ListenableFuture<User> executeAsync(Map<String, Object> extraParams) throws APIException {
+    public ListenableFuture<APINode> executeAsync(Map<String, Object> extraParams) throws APIException {
       return Futures.transform(
         executeAsyncInternal(extraParams),
-        new Function<ResponseWrapper, User>() {
-           public User apply(ResponseWrapper result) {
+        new Function<ResponseWrapper, APINode>() {
+           public APINode apply(ResponseWrapper result) {
              try {
                return APIRequestCreateAccessToken.this.parseResponse(result.getBody(), result.getHeader());
              } catch (Exception e) {
@@ -2877,6 +2877,7 @@ public class User extends APINode {
       "creative_test_config",
       "description",
       "end_time",
+      "execution_options",
       "name",
       "objectives",
       "observation_end_time",
@@ -2994,6 +2995,15 @@ public class User extends APINode {
     }
     public APIRequestCreateAdStudy setEndTime (String endTime) {
       this.setParam("end_time", endTime);
+      return this;
+    }
+
+    public APIRequestCreateAdStudy setExecutionOptions (List<AdStudy.EnumExecutionOptions> executionOptions) {
+      this.setParam("execution_options", executionOptions);
+      return this;
+    }
+    public APIRequestCreateAdStudy setExecutionOptions (String executionOptions) {
+      this.setParam("execution_options", executionOptions);
       return this;
     }
 
@@ -8231,6 +8241,7 @@ public class User extends APINode {
       "primary_funding_id",
       "purchase_order_number",
       "service_pricing_policy",
+      "service_pricing_policy_info",
       "status",
       "template_auto_archival_enabled",
       "timezone_id",
@@ -8508,6 +8519,13 @@ public class User extends APINode {
     }
     public APIRequestGetAssignedWhatsAppBusinessAccounts requestServicePricingPolicyField (boolean value) {
       this.requestField("service_pricing_policy", value);
+      return this;
+    }
+    public APIRequestGetAssignedWhatsAppBusinessAccounts requestServicePricingPolicyInfoField () {
+      return this.requestServicePricingPolicyInfoField(true);
+    }
+    public APIRequestGetAssignedWhatsAppBusinessAccounts requestServicePricingPolicyInfoField (boolean value) {
+      this.requestField("service_pricing_policy_info", value);
       return this;
     }
     public APIRequestGetAssignedWhatsAppBusinessAccounts requestStatusField () {

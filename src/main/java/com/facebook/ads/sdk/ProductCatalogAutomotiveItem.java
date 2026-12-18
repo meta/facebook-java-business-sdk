@@ -236,6 +236,7 @@ public class ProductCatalogAutomotiveItem extends APINode {
       "capabilities_disabled_by_user",
       "capabilities_rendering_catalog_manager",
       "carfax_dealership_id",
+      "catalog_item_overrides",
       "channels_to_integrity_status",
       "comscore_market_codes",
       "condition",
@@ -291,6 +292,7 @@ public class ProductCatalogAutomotiveItem extends APINode {
       "offer_disclaimer",
       "offer_disclaimer_url",
       "offer_type",
+      "override_details",
       "previous_currency",
       "previous_price",
       "price",
@@ -530,6 +532,13 @@ public class ProductCatalogAutomotiveItem extends APINode {
     }
     public APIRequestGenget requestCarfaxDealershipIdField (boolean value) {
       this.requestField("carfax_dealership_id", value);
+      return this;
+    }
+    public APIRequestGenget requestCatalogItemOverridesField () {
+      return this.requestCatalogItemOverridesField(true);
+    }
+    public APIRequestGenget requestCatalogItemOverridesField (boolean value) {
+      this.requestField("catalog_item_overrides", value);
       return this;
     }
     public APIRequestGenget requestChannelsToIntegrityStatusField () {
@@ -915,6 +924,13 @@ public class ProductCatalogAutomotiveItem extends APINode {
     }
     public APIRequestGenget requestOfferTypeField (boolean value) {
       this.requestField("offer_type", value);
+      return this;
+    }
+    public APIRequestGenget requestOverrideDetailsField () {
+      return this.requestOverrideDetailsField(true);
+    }
+    public APIRequestGenget requestOverrideDetailsField (boolean value) {
+      this.requestField("override_details", value);
       return this;
     }
     public APIRequestGenget requestPreviousCurrencyField () {
